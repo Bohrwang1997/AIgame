@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+    <title>Prompt Engineering Guide</title>
+    <style>
+        /* Main color scheme from 2048 game */
+        :root {
+            --primary-bg: #faf8ef;
+            --panel-bg: #eee4da;
+            --button-bg: #8f7a66;
+            --button-hover: #776e65;
+            --text-dark: #776e65;
+            --text-light: #f9f6f2;
+            --highlight: #ffeb3b;
+            --border-radius: 3px;
+        }
+
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .title {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Navigation/Back button */
+        .above-content {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: var(--button-bg);
+            border-radius: var(--border-radius);
+            padding: 0 20px;
+            text-decoration: none;
+            color: var(--text-light);
+            height: 40px;
+            line-height: 42px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .back-button:hover {
+            background: var(--button-hover);
+        }
+
+        /* Content panel */
+        .guide-content {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--panel-bg);
+            border-radius: var(--border-radius);
+            line-height: 1.6;
+        }
+
+        .guide-section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin: 10px 0 20px 20px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #f9f6f2;
+            padding: 2px 5px;
+            border-radius: var(--border-radius);
+            font-family: monospace;
+        }
+
+        pre {
+            background: #f9f6f2;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .highlight {
+            background: var(--highlight);
+            padding: 0 3px;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+
+        .board-example {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9f6f2;
+            border-radius: var(--border-radius);
+            font-family: monospace;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        /* Interactive elements */
+        .interactive-example {
+            background: #f9f6f2;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .prompt-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: monospace;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: var(--button-bg);
+            color: var(--text-light);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--button-hover);
+        }
+
+        /* Mobile styles */
+        @media screen and (max-width: 600px) {
+            .title {
+                font-size: 24px !important;
+                float: none;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            .above-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .back-button {
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Additional visual enhancements */
+        .tip-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: var(--border-radius);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #f9f6f2;
+        }
+
+        .prompt-card {
+            background: #f9f6f2;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--button-bg);
+        }
+
+        .prompt-card h3 {
+            margin-top: 0;
+            color: var(--text-dark);
+        }
+
+        /* Navigation tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .nav-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .nav-tab.active {
+            background: var(--panel-bg);
+            border-bottom: 2px solid var(--button-bg);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heading">
+            <h1 class="title">Prompt Engineering Guide</h1>
+        </div>
+
+        <div class="above-content">
+            <a href="index.html" class="back-button">Back to Game</a>
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="intro">Introduction</div>
+                <div class="nav-tab" data-tab="basics">Basics</div>
+                <div class="nav-tab" data-tab="advanced">Advanced</div>
+                <div class="nav-tab" data-tab="examples">Examples</div>
+                <div class="nav-tab" data-tab="resources">Resources</div>
+            </div>
+        </div>
+
+        <div class="guide-content">
+            <!-- Introduction Tab -->
+            <div class="tab-content active" id="intro">
+                <div class="guide-section">
+                    <h2>What is Prompt Engineering?</h2>
+                    <p>Prompt engineering is the practice of designing effective instructions for large language models (LLMs) to achieve specific outcomes. A well-crafted prompt can guide the model to:</p>
+                    <ul>
+                        <li>Generate accurate and relevant responses</li>
+                        <li>Follow specific formatting or style guidelines</li>
+                        <li>Reason through complex problems step-by-step</li>
+                        <li>Adopt a particular tone or perspective</li>
+                    </ul>
+                    <p>In the context of the 2048 game, prompt engineering helps the AI analyze the board state and make optimal moves.</p>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Why is it Important?</h2>
+                    <p>The quality of your prompt directly impacts the quality of the AI's output. Without proper engineering, even the most advanced models may produce:</p>
+                    <ul>
+                        <li>Inaccurate or irrelevant answers</li>
+                        <li>Unstructured or hard-to-parse responses</li>
+                        <li>"Hallucinations" or made-up information</li>
+                        <li>Biased or inappropriate content</li>
+                    </ul>
+                    <p>Mastering prompt engineering unlocks the full potential of LLMs for both simple tasks and complex problem-solving.</p>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Key Elements of a Good Prompt</h2>
+                    <ol>
+                        <li><strong>Clarity:</strong> Clearly define the task you want the model to perform</li>
+                        <li><strong>Context:</strong> Provide necessary background information</li>
+                        <li><strong>Format:</strong> Specify the desired output format (e.g., list, paragraph, code)</li>
+                        <li><strong>Constraints:</strong> Include any limitations or requirements</li>
+                        <li><strong>Examples:</strong> Use few-shot examples to demonstrate the expected behavior</li>
+                    </ol>
+                    <p>The rest of this guide will explore these elements in depth with practical examples.</p>
+                </div>
+            </div>
+
+            <!-- Basics Tab -->
+            <div class="tab-content" id="basics">
+                <div class="guide-section">
+                    <h2>Basic Prompting Techniques</h2>
+                    <p>Let's start with the fundamental building blocks of prompt engineering:</p>
+
+                    <div class="prompt-card">
+                        <h3>1. Zero-Shot Prompts</h3>
+                        <p>The simplest form where you directly ask a question without providing examples:</p>
+                        <pre><code>Q: Explain quantum computing in simple terms.
+A:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>2. Few-Shot Prompts</h3>
+                        <p>Include examples to guide the model's behavior:</p>
+                        <pre><code>Q: Explain quantum computing in simple terms.
+A: Quantum computing uses quantum bits (qubits) that can exist in multiple states at once, allowing it to process information much faster than classical computers.
+
+Q: Explain blockchain in simple terms.
+A: Blockchain is a decentralized digital ledger that records transactions across multiple computers in a way that the registered transactions cannot be altered retroactively.
+
+Q: Explain artificial intelligence in simple terms.
+A:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>3. Chain-of-Thought Prompts</h3>
+                        <p>Encourage step-by-step reasoning:</p>
+                        <pre><code>Q: Calculate the total number of seconds in a week.
+A: 
+1. First, determine the number of seconds in a minute: 60 seconds
+2. Next, calculate the number of seconds in an hour: 60 minutes * 60 seconds = 3,600 seconds
+3. Then, find the number of seconds in a day: 24 hours * 3,600 seconds = 86,400 seconds
+4. Finally, compute the number of seconds in a week: 7 days * 86,400 seconds = 604,800 seconds
+
+Answer: There are 604,800 seconds in a week.</code></pre>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Prompt Structure Best Practices</h2>
+                    <p>Effective prompts often follow a structured format:</p>
+                    <ol>
+                        <li><strong>Role Assignment:</strong> Define the AI's role (e.g., "You are a helpful assistant")</li>
+                        <li><strong>Task Definition:</strong> Clearly state what the AI should do</li>
+                        <li><strong>Examples:</strong> Include few-shot examples if needed</li>
+                        <li><strong>Format Instructions:</strong> Specify how the output should be formatted</li>
+                        <li><strong>Constraints:</strong> Mention any limitations or specific requirements</li>
+                    </ol>
+
+                    <p>For example, a well-structured prompt for text summarization might look like this:</p>
+                    <pre><code>You are a professional content summarizer. Your task is to summarize the following text into a concise paragraph.
+
+Text: 
+&lt;Insert text here&gt;
+
+Summarize the text in 3-5 sentences, focusing on the main points and key arguments. Do not include unnecessary details.
+
+Summary:</code></pre>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Working with Variables</h2>
+                    <p>In the 2048 game, we use variables like <code>{boardStr}</code> and <code>{score}</code> to dynamically insert game state into the prompt. This allows the AI to:</p>
+                    <ul>
+                        <li>See the current board configuration</li>
+                        <li>Consider the current score</li>
+                        <li>Make decisions based on real-time game data</li>
+                    </ul>
+                    <p>Here's an example of how variables are used in the 2048 prompt:</p>
+                    <pre><code>You are playing the 2048 game. Your task is to choose the best move direction.
+
+Current board:
+{boardStr}
+Current score: {score}
+
+Available moves: up, down, left, right
+
+INSTRUCTIONS:
+1. Analyze the board and identify potential merges
+2. Consider the long-term strategy (e.g., keeping high tiles in a corner)
+3. Choose the move that maximizes your chances of reaching 2048
+
+Choose a move direction:</code></pre>
+                </div>
+            </div>
+
+            <!-- Advanced Tab -->
+            <div class="tab-content" id="advanced">
+                <div class="guide-section">
+                    <h2>Advanced Prompting Techniques</h2>
+                    <p>Once you've mastered the basics, you can explore these advanced techniques:</p>
+
+                    <div class="prompt-card">
+                        <h3>1. Chain-of-Thought Reasoning</h3>
+                        <p>Explicitly guide the model through a reasoning process:</p>
+                        <pre><code>Q: If John has 5 apples and gives 2 to Mary, then buys 3 more, how many apples does he have?
+A: 
+&lt;think&gt;John starts with 5 apples. He gives 2 away, so 5 - 2 = 3. Then he buys 3 more, so 3 + 3 = 6. Therefore, John has 6 apples.&lt;/think&gt;
+John has 6 apples.</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>2. Generated Knowledge Prompting</h3>
+                        <p>First generate relevant knowledge, then use it to answer the question:</p>
+                        <pre><code>Generate key facts about the history of quantum computing:
+&lt;Knowledge generation step&gt;
+
+Based on the above facts, answer the question: How has quantum computing evolved over the past decade?
+&lt;Answer based on generated knowledge&gt;</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>3. Self-Consistency</h3>
+                        <p>Generate multiple answers and select the most consistent one:</p>
+                        <pre><code>Generate three possible answers to the question, then select the most reasonable one:
+&lt;Answer 1&gt;
+&lt;Answer 2&gt;
+&lt;Answer 3&gt;
+
+The most reasonable answer is: &lt;Select the best answer&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Prompt Optimization Strategies</h2>
+                    <p>Improve your prompts with these optimization techniques:</p>
+                    <ol>
+                        <li><strong>Iterative Refinement:</strong> Test and adjust your prompt based on results</li>
+                        <li><strong>Parameter Tuning:</strong> Adjust temperature, top-p, and other model parameters</li>
+                        <li><strong>Prompt Validation:</strong> Check for biases, inaccuracies, or unintended outputs</li>
+                        <li><strong>Modular Design:</strong> Break complex tasks into smaller, chained prompts</li>
+                    </ol>
+                    <p>For example, if your initial prompt produces inconsistent results, you might:</p>
+                    <ul>
+                        <li>Add more detailed instructions</li>
+                        <li>Increase the number of examples</li>
+                        <li>Adjust the temperature parameter (lower for more focused, higher for more creative)</li>
+                        <li>Include explicit constraints to limit unwanted outputs</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Handling Complex Tasks</h2>
+                    <p>For complex tasks, consider these strategies:</p>
+                    <ul>
+                        <li><strong>Task Decomposition:</strong> Break the problem into subtasks</li>
+                        <li><strong>ReAct Framework:</strong> Combine reasoning and acting steps</li>
+                        <li><strong>Prompt Chaining:</strong> Use outputs from one prompt as inputs for another</li>
+                        <li><strong>Tree of Thoughts:</strong> Explore multiple reasoning paths</li>
+                    </ul>
+                    <p>For example, to generate a detailed report:</p>
+                    <pre><code>1. First, generate an outline for the report
+2. Then, expand each section based on the outline
+3. Finally, review and refine the entire report for coherence and accuracy</code></pre>
+                </div>
+            </div>
+
+            <!-- Examples Tab -->
+            <div class="tab-content" id="examples">
+                <div class="guide-section">
+                    <h2>2048 Game Prompt Examples</h2>
+                    <p>Here are some example prompts tailored for the 2048 game:</p>
+
+                    <div class="prompt-card">
+                        <h3>Basic 2048 Prompt</h3>
+                        <pre><code>You are playing the 2048 game. Your task is to choose the best move direction.
+
+Current board:
+{boardStr}
+Current score: {score}
+
+Available moves: up, down, left, right
+
+INSTRUCTIONS:
+1. Analyze the board and identify potential merges
+2. Consider the long-term strategy (e.g., keeping high tiles in a corner)
+3. Choose the move that maximizes your chances of reaching 2048
+
+Choose a move direction:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>Advanced 2048 Prompt with Reasoning</h3>
+                        <pre><code>You are an expert 2048 player. Your goal is to reach the highest possible score by making optimal moves.
+
+Current board:
+{boardStr}
+Current score: {score}
+
+Available moves: up, down, left, right
+
+INSTRUCTIONS:
+1. &lt;think&gt;Analyze the board and evaluate each possible move
+   - Look for immediate merges
+   - Consider the resulting board state after each move
+   - Evaluate the potential for future merges
+   - Prioritize keeping high-value tiles in a corner
+   - Avoid creating isolated tiles
+   - Minimize the number of empty spaces&lt;/think&gt;
+2. Choose the move that provides the best long-term strategy
+
+Choose a move direction:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>2048 Prompt with Specific Strategy</h3>
+                        <pre><code>You are playing the 2048 game with a specific strategy:
+
+Strategy: Keep the highest value tile in the bottom-right corner and build a descending order of tiles from there.
+
+Current board:
+{boardStr}
+Current score: {score}
+
+Available moves: up, down, left, right
+
+INSTRUCTIONS:
+1. &lt;think&gt;Analyze the board and determine which move best aligns with the strategy
+   - Check if the highest tile is already in the bottom-right corner
+   - If not, plan a series of moves to get it there
+   - Look for merges that maintain or improve the descending order
+   - Avoid moves that disrupt the current order&lt;/think&gt;
+2. Choose the move that best follows the strategy
+
+Choose a move direction:</code></pre>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Other Practical Examples</h2>
+                    <p>Here are some prompt examples for different use cases:</p>
+
+                    <div class="prompt-card">
+                        <h3>Text Summarization</h3>
+                        <pre><code>You are a professional content summarizer. Summarize the following text into a concise paragraph:
+
+Text:
+&lt;Insert text here&gt;
+
+Summary:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>Code Generation</h3>
+                        <pre><code>Write a Python function that calculates the factorial of a number using recursion.
+
+Function requirements:
+- Name: factorial
+- Input: An integer n
+- Output: The factorial of n (n!)
+- Use recursion
+- Include error handling for negative numbers
+
+Python code:</code></pre>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h3>Creative Writing</h3>
+                        <pre><code>Write a short story about a time traveler who accidentally changes history.
+
+Requirements:
+- Story length: 300-500 words
+- Include a moral or lesson
+- Use vivid descriptions
+- End with a twist
+
+Story:</code></pre>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Interactive Example</h2>
+                    <p>Try modifying this example prompt and see how it affects the AI's output:</p>
+                    <div class="interactive-example">
+                        <label for="example-prompt">Prompt:</label>
+                        <textarea id="example-prompt" class="prompt-input" rows="5">Q: What is the capital of France?
+A: Paris</textarea>
+                        <button class="btn" onclick="generateExample()">Generate Response</button>
+                        <div id="example-output" style="margin-top: 15px; padding: 10px; background: #fff; border-radius: 3px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Tab -->
+            <div class="tab-content" id="resources">
+                <div class="guide-section">
+                    <h2>Recommended Reading</h2>
+                    <ul>
+                        <li><a href="https://arxiv.org/abs/2201.11903" target="_blank">Chain of Thought Prompting Elicits Reasoning in Large Language Models</a></li>
+                        <li><a href="https://arxiv.org/abs/2205.11916" target="_blank">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a></li>
+                        <li><a href="https://arxiv.org/abs/2201.02378" target="_blank">Training Language Models to Follow Instructions with Human Feedback</a></li>
+                        <li><a href="https://arxiv.org/abs/2303.11366" target="_blank">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a></li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Tools & Frameworks</h2>
+                    <ul>
+                        <li><a href="https://platform.openai.com/" target="_blank">OpenAI API</a> - For accessing GPT models</li>
+                        <li><a href="https://langchain.readthedocs.io/" target="_blank">LangChain</a> - Framework for developing LLM applications</li>
+                        <li><a href="https://github.com/hwchase17/langchain" target="_blank">LangChain GitHub</a> - Source code and examples</li>
+                        <li><a href="https://python.langchain.com/en/latest/modules/prompts/prompt_templates.html" target="_blank">LangChain Prompt Templates</a> - Advanced prompt management</li>
+                        <li><a href="https://www.promptingguide.ai/" target="_blank">The Prompting Guide</a> - Comprehensive resource for prompt engineering</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Communities & Forums</h2>
+                    <ul>
+                        <li><a href="https://www.reddit.com/r/MachineLearning/" target="_blank">r/MachineLearning</a> - General ML discussions</li>
+                        <li><a href="https://www.reddit.com/r/LanguageTechnology/" target="_blank">r/LanguageTechnology</a> - NLP and language model discussions</li>
+                        <li><a href="https://www.reddit.com/r/ChatGPT/" target="_blank">r/ChatGPT</a> - ChatGPT-specific discussions</li>
+                        <li><a href="https://discord.com/invite/chatgpt" target="_blank">ChatGPT Discord</a> - Community support and discussions</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h2>Prompt Engineering Challenges</h2>
+                    <p>Test your skills with these challenges:</p>
+                    <ol>
+                        <li>Create a prompt that generates a detailed business plan for a specific industry</li>
+                        <li>Design a prompt that translates technical jargon into simple, accessible language</li>
+                        <li>Develop a prompt chain that solves a multi-step math problem</li>
+                        <li>Build a prompt that generates unit tests for a given piece of code</li>
+                        <li>Optimize the 2048 game prompt to achieve a higher average score</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and tab contents
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Interactive example function (mock)
+        function generateExample() {
+            const prompt = document.getElementById('example-prompt').value;
+            const output = document.getElementById('example-output');
+            
+            // Mock response - replace with actual API call in production
+            output.innerHTML = `<p><strong>Response:</strong></p><p>Paris</p>`;
+        }
+    </script>
+</body>
+</html>

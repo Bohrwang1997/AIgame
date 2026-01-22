@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>How to Play 2048</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+    <link rel="stylesheet" href="./static/style.css">
+    <link rel="stylesheet" href="./static/style_additions.css">
+    <link rel="icon" href="./img/favicon-removebg-preview.png" type="image/png">
+    <style>
+        /* Page-specific styles */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .content-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #eee4da;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #8f7a66;
+            border-radius: 3px;
+            padding: 0 20px;
+            text-decoration: none;
+            color: #f9f6f2;
+            height: 40px;
+            line-height: 42px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .game-rules {
+            margin-bottom: 30px;
+        }
+        
+        .game-rules li {
+            margin-bottom: 10px;
+        }
+        
+        .ai-section {
+            margin-top: 30px;
+        }
+        
+        .ai-model {
+            background: #f9f6f2;
+            border-radius: 3px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .ai-model h3 {
+            margin-top: 0;
+            color: #776e65;
+        }
+        
+        .model-description {
+            margin-bottom: 10px;
+        }
+        
+        .prompt-example {
+            background: #f5f5f5;
+            border-left: 4px solid #8f7a66;
+            padding: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .game-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 3px;
+            margin: 15px 0;
+            display: block;
+        }
+        
+        .tips-section {
+            margin-top: 30px;
+        }
+        
+        .tip {
+            background: #f9f6f2;
+            border-radius: 3px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+        }
+        
+        .tip h4 {
+            margin-top: 0;
+            color: #776e65;
+        }
+        
+        @media screen and (max-width: 600px) {
+            .title {
+                font-size: 36px !important;
+                float: none;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            
+            .heading {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="heading">
+        <h1 class="title">How to Play 2048</h1>
+    </div>
+    
+    <div class="above-game">
+        <a href="index.html" class="back-button">Back to Game</a>
+    </div>
+
+    <div class="content-section">
+        <h2>Game Rules</h2>
+        <div class="game-rules">
+            <p>2048 is a simple yet addictive puzzle game where you combine numbered tiles to reach the 2048 tile.</p>
+            
+            <ol>
+                <li><strong>Basic Movement:</strong> Use your arrow keys (or WASD) to move all tiles in one direction (up, down, left, or right).</li>
+                <li><strong>Tile Merging:</strong> When two tiles with the same number touch, they merge into one tile with the sum of their values.</li>
+                <li><strong>New Tiles:</strong> After each move, a new tile (either 2 or 4) appears in a random empty spot on the board.</li>
+                <li><strong>Winning:</strong> You win when you create a tile with the value 2048.</li>
+                <li><strong>Game Over:</strong> The game ends when there are no more valid moves (the board is full and no adjacent tiles can be merged).</li>
+            </ol>
+            
+            <p>The goal is to reach the 2048 tile with strategic planning and careful moves. You can continue playing after reaching 2048 to achieve even higher scores!</p>
+        </div>
+        
+        <h2>Strategy Tips</h2>
+        <div class="tips-section">
+            <div class="tip">
+                <h4>Corner Strategy</h4>
+                <p>Keep your highest value tile in one corner and build a descending sequence from there. This prevents tiles from getting scattered across the board.</p>
+            </div>
+            
+            <div class="tip">
+                <h4>Chain Building</h4>
+                <p>Try to maintain a chain of tiles in descending order. This makes it easier to merge tiles systematically.</p>
+            </div>
+            
+            <div class="tip">
+                <h4>Avoid Using All Directions</h4>
+                <p>If possible, avoid moving in certain directions (like up) to maintain your strategy. This gives you more control over the board.</p>
+            </div>
+            
+            <div class="tip">
+                <h4>Plan Ahead</h4>
+                <p>Think several moves ahead. Consider how each move will affect the board and what new merges it might enable.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section ai-section">
+        <h2>AI Players</h2>
+        <p>Our 2048 game features AI players powered by Large Language Models (LLMs). These AI players analyze the game board and make decisions based on their understanding of 2048 strategy.</p>
+        
+        <div class="ai-model">
+            <h3>Qwen 3</h3>
+            <div class="model-description">
+                <p>Qwen 3 is Alibaba's advanced language model with strong reasoning capabilities. It can explain its thinking process while making moves.</p>
+                <p>Strengths: Detailed reasoning, good at planning multiple moves ahead, excellent pattern recognition.</p>
+            </div>
+        </div>
+        
+        <h3>How AI Players Work</h3>
+        <p>When an AI player makes a move, it:</p>
+        <ol>
+            <li>Receives the current board state and score</li>
+            <li>Analyzes possible moves and their outcomes</li>
+            <li>Evaluates which move is most likely to lead to success</li>
+            <li>Returns its decision (up, down, left, or right)</li>
+        </ol>
+        
+        <p>You can see the AI's thinking process in the Game Log panel when it makes a move.</p>
+        
+        <h3>Customizing AI Prompts</h3>
+        <p>You can customize how the AI plays by editing the prompt in the LLM Prompt Editor. The prompt tells the AI how to approach the game.</p>
+        
+        <div class="prompt-example">You are playing the 2048 game. Your task is to choose the best move direction.
+
+Current board:
+{boardStr}
+Current score: {score}
+
+Available moves: up, down, left, right
+
+INSTRUCTIONS:
+1. You can use <think>your reasoning</think> to show your thought process.
+2. Analyze the board and choose the best move direction.
+3. Your final answer must be one of: up, down, left, right
+
+Choose a move direction:</div>
+        
+        <p>Try modifying the prompt to change the AI's strategy. For example, you could instruct it to prioritize keeping high values in a specific corner, or to focus on maximizing score rather than just reaching 2048.</p>
+    </div>
+    
+    <div class="content-section">
+        <h2>Leaderboard</h2>
+        <p>The game tracks statistics for both human and AI players:</p>
+        <ul>
+            <li><strong>Win Rate:</strong> Percentage of games won (reaching 2048)</li>
+            <li><strong>Total Matches:</strong> Number of games played</li>
+            <li><strong>Average Moves:</strong> Average number of moves per game</li>
+            <li><strong>Average Score:</strong> Average score achieved</li>
+        </ul>
+        
+        <p>You can view detailed statistics and compare different AI models on the <a href="leaderboard.html">Leaderboard</a> page.</p>
+        
+        <p>The leaderboard also shows the prompts used by each AI player, allowing you to see which strategies work best.</p>
+    </div>
+    
+    <footer>
+        <p>© 2025 CUHKJC AI For The Future Project. All rights reserved.</p>
+        <p>Developed as part of the AI For The Future initiative.</p>
+    </footer>
+</div>
+</body>
+</html>

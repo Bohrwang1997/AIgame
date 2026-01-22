@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>2048 - Leaderboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+    <link rel="stylesheet" href="./static/style.css">
+    <link rel="stylesheet" href="./static/style_additions.css">
+    <style>
+        /* Responsive container */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .leaderboard {
+            margin-top: 20px;
+            padding: 20px;
+            background: #eee4da;
+            border-radius: 3px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #8f7a66;
+            border-radius: 3px;
+            padding: 0 20px;
+            text-decoration: none;
+            color: #f9f6f2;
+            height: 40px;
+            line-height: 42px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        /* Responsive tables */
+        .leaderboard-table, .recent-matches-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        /* Prompt toggle button */
+        .prompt-toggle {
+            background: #8f7a66;
+            color: #f9f6f2;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        
+        /* Prompt preview container */
+        .prompt-preview {
+            display: none;
+            background: #f9f6f2;
+            border: 1px solid #bbada0;
+            border-radius: 3px;
+            padding: 10px;
+            margin-top: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        
+        /* Extraction method badges */
+        .extraction-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+            color: white;
+        }
+        
+        .extraction-perfect {
+            background-color: #27ae60; /* Green */
+        }
+        
+        .extraction-good {
+            background-color: #2ecc71; /* Light Green */
+        }
+        
+        .extraction-fair {
+            background-color: #f39c12; /* Orange */
+        }
+        
+        .extraction-poor {
+            background-color: #e67e22; /* Dark Orange */
+        }
+        
+        .extraction-worst {
+            background-color: #e74c3c; /* Red */
+        }
+        
+        /* Player name with model info */
+        .player-name {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Mobile styles */
+        @media screen and (max-width: 600px) {
+            .title {
+                font-size: 36px !important;
+                float: none;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            
+            .heading {
+                text-align: center;
+            }
+            
+            .leaderboard-table, .recent-matches-table, 
+            .leaderboard-table thead, .recent-matches-table thead,
+            .leaderboard-table tbody, .recent-matches-table tbody,
+            .leaderboard-table th, .recent-matches-table th,
+            .leaderboard-table td, .recent-matches-table td,
+            .leaderboard-table tr, .recent-matches-table tr {
+                display: block;
+            }
+            
+            .leaderboard-table thead tr, .recent-matches-table thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            
+            .leaderboard-table tr, .recent-matches-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #bbada0;
+                border-radius: 3px;
+            }
+            
+            .leaderboard-table td, .recent-matches-table td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            
+            .leaderboard-table td:before, .recent-matches-table td:before {
+                position: absolute;
+                left: 10px;
+                top: 8px;
+                font-weight: bold;
+                text-align: left;
+            }
+            
+            /* Labels for player rankings */
+            .leaderboard-table td:nth-of-type(1):before { content: "Player:"; }
+            .leaderboard-table td:nth-of-type(2):before { content: "Win Rate:"; }
+            .leaderboard-table td:nth-of-type(3):before { content: "Total Matches:"; }
+            .leaderboard-table td:nth-of-type(4):before { content: "Avg Moves:"; }
+            .leaderboard-table td:nth-of-type(5):before { content: "Avg Score:"; }
+
+            
+            /* Labels for recent matches */
+            .recent-matches-table td:nth-of-type(1):before { content: "Player:"; }
+            .recent-matches-table td:nth-of-type(2):before { content: "Result:"; }
+            .recent-matches-table td:nth-of-type(3):before { content: "Moves:"; }
+            .recent-matches-table td:nth-of-type(4):before { content: "Score:"; }
+            .recent-matches-table td:nth-of-type(5):before { content: "Date:"; }
+            .recent-matches-table td:nth-of-type(6):before { content: "Prompt:"; }
+        }
+        
+        /* Tablet styles */
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            .container {
+                width: 95%;
+            }
+            
+            .title {
+                font-size: 50px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="heading">
+        <h1 class="title">2048 Leaderboard</h1>
+    </div>
+    
+    <div class="above-game">
+        <a href="index.html" class="back-button">Back to Game</a>
+    </div>
+
+    <div class="leaderboard">
+        <h2>Player Rankings</h2>
+        <div class="table-responsive">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Player</th>
+                        <th>Win Rate</th>
+                        <th>Total Matches</th>
+                        <th>Avg Moves</th>
+                        <th>Avg Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <!-- Leaderboard data will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <h2>Recent Matches</h2>
+        <div class="table-responsive">
+            <table class="recent-matches-table">
+                <thead>
+                    <tr>
+                        <th>Player</th>
+                        <th>Result</th>
+                        <th>Moves</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                        <th>Prompt</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-matches-body">
+                    <!-- Recent matches data will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="./static/local_storage_manager.js"></script>
+    <script src="./static/game_stats.js"></script>
+    <script>
+        // Initialize game stats and update leaderboard UI
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameStats = new GameStats();
+            gameStats.updateLeaderboardUI();
+            
+            // Add event listeners for prompt toggle buttons
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('prompt-toggle')) {
+                    const promptId = event.target.getAttribute('data-prompt-id');
+                    const promptPreview = document.getElementById(promptId);
+                    
+                    if (promptPreview.style.display === 'none' || !promptPreview.style.display) {
+                        promptPreview.style.display = 'block';
+                        event.target.textContent = 'Hide Prompt';
+                    } else {
+                        promptPreview.style.display = 'none';
+                        event.target.textContent = 'Show Prompt';
+                    }
+                }
+            });
+        });
+    </script>
+</div>
+</body>
+</html>

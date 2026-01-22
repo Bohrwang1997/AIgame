@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>PromptTensor 2048</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+    <link rel="stylesheet" href="./static/style.css">
+    <link rel="stylesheet" href="./static/style_additions.css">
+    <link rel="icon" href="./img/favicon-removebg-preview.png" type="image/png">
+    <style>
+        .title {
+            font-size: 1.2rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin: 0;
+            color: #776e65;
+        }
+
+        .logo-container {
+            display: inline-block;
+            margin: 5px 0;
+            vertical-align: middle;
+        }
+
+        .logo {
+            height: 100px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .title-section {
+            flex: 1;
+        }
+
+        .game-intro {
+            background: #f9f6f2;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #8f7a66;
+        }
+
+        .game-intro ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .game-intro li {
+            margin-bottom: 8px;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 20px 0 0;
+            margin-top: 30px;
+            color: #776e65;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Extraction method badges */
+        .extraction-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+            color: white;
+        }
+
+        .extraction-perfect {
+            background-color: #27ae60;
+            /* Green */
+        }
+
+        .extraction-good {
+            background-color: #2ecc71;
+            /* Light Green */
+        }
+
+        .extraction-fair {
+            background-color: #f39c12;
+            /* Orange */
+        }
+
+        .extraction-poor {
+            background-color: #e67e22;
+            /* Dark Orange */
+        }
+
+        .extraction-worst {
+            background-color: #e74c3c;
+            /* Red */
+        }
+
+
+
+
+
+        /* Leaderboard styles */
+        .leaderboard-summary {
+            margin: 30px 0;
+            padding: 20px;
+            background: #eee4da;
+            border-radius: 6px;
+        }
+
+        .leaderboard-table,
+        .recent-matches-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .leaderboard-table th,
+        .recent-matches-table th,
+        .leaderboard-table td,
+        .recent-matches-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #bbada0;
+        }
+
+        .leaderboard-table th,
+        .recent-matches-table th {
+            background: #bbada0;
+            color: #f9f6f2;
+            font-weight: bold;
+        }
+
+        .prompt-toggle {
+            background: #8f7a66;
+            color: #f9f6f2;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .prompt-preview {
+            display: none;
+            background: #f9f6f2;
+            border: 1px solid #bbada0;
+            border-radius: 3px;
+            padding: 10px;
+            margin-top: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .player-name {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .heading {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .title {
+                font-size: 1rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .leaderboard-table,
+            .recent-matches-table,
+            .leaderboard-table thead,
+            .recent-matches-table thead,
+            .leaderboard-table tbody,
+            .recent-matches-table tbody,
+            .leaderboard-table th,
+            .recent-matches-table th,
+            .leaderboard-table td,
+            .recent-matches-table td,
+            .leaderboard-table tr,
+            .recent-matches-table tr {
+                display: block;
+            }
+
+            .leaderboard-table thead tr,
+            .recent-matches-table thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            .leaderboard-table tr,
+            .recent-matches-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #bbada0;
+                border-radius: 3px;
+            }
+
+            .leaderboard-table td,
+            .recent-matches-table td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            .leaderboard-table td:before,
+            .recent-matches-table td:before {
+                position: absolute;
+                left: 10px;
+                top: 8px;
+                font-weight: bold;
+                text-align: left;
+            }
+
+            .leaderboard-table td:nth-of-type(1):before {
+                content: "Player:";
+            }
+
+            .leaderboard-table td:nth-of-type(2):before {
+                content: "Win Rate:";
+            }
+
+            .leaderboard-table td:nth-of-type(3):before {
+                content: "Total Matches:";
+            }
+
+            .leaderboard-table td:nth-of-type(4):before {
+                content: "Avg Moves:";
+            }
+
+            .leaderboard-table td:nth-of-type(5):before {
+                content: "Avg Score:";
+            }
+
+            .recent-matches-table td:nth-of-type(1):before {
+                content: "Player:";
+            }
+
+            .recent-matches-table td:nth-of-type(2):before {
+                content: "Result:";
+            }
+
+            .recent-matches-table td:nth-of-type(3):before {
+                content: "Moves:";
+            }
+
+            .recent-matches-table td:nth-of-type(4):before {
+                content: "Score:";
+            }
+
+            .recent-matches-table td:nth-of-type(5):before {
+                content: "Date:";
+            }
+
+            .recent-matches-table td:nth-of-type(6):before {
+                content: "Prompt:";
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="heading">
+            <img src="./img/CUHK_AI_Logo_Award.jpeg" alt="CUHK AI Logo" class="logo">
+            <div class="title-section">
+                <h2 class="subtitle">CUHKJC AI For The Future Project</h2>
+                <h1 class="title">PromptTensor 2048: Evaluating LLM Performance with 2048</h1>
+            </div>
+        </div>
+
+        <div class="game-intro">
+            <p>PromptTensor 2048 is an educational gaming platform that demonstrates how Large Language Models (LLMs)
+                can play the classic 2048 puzzle game through strategic prompt engineering. Developed as part of
+                CUHKJC's AI For The Future Project, it allows students to experiment with different AI prompts, compare
+                LLM performance against human players. The platform serves as a practical tool for understanding prompt
+                optimization, LLM decision-making processes, and performance evaluation in game-based scenarios.</p>
+        </div>
+
+        <div class="player-selection-container" data-walkthrough="player-selection">
+            <div class="player-selection">
+                <label for="player-type">Player: </label>
+                <select id="player-type">
+                    <option value="llm">LLM</option>
+                    <option value="human">Human</option>
+                </select>
+                <div class="model-selection" style="display:inline;">
+                    <select id="llm-model">
+                        <!-- Models will be populated dynamically -->
+                    </select>
+                    <button id="refresh-models" class="game-control-button" title="Check vLLM API status">↻</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="above-game" data-walkthrough="game-controls">
+            <a class="restart-button">New Game</a>
+            <a class="game-control-button" id="start-game-button" style="display: inline-block;">Start Game</a>
+            <a class="game-control-button" id="give-up-button" style="display: none; background: #e74c3c;"
+                data-tooltip="Terminate the current game if LLM gets stuck, takes too long to respond, or encounters bugs. Game will be recorded as DNF (Did Not Finish).">Terminate</a>
+            <a href="#leaderboard-summary" class="game-control-button">Leaderboard</a>
+
+            <div class="scores-container">
+                <div class="score-container"
+                    data-tooltip="Game current score. You get points by merging tiles: merge 2+2=4 gets 4 points, merge 4+4=8 gets 8 points, etc.">
+                    0</div>
+                <div class="best-container"
+                    data-tooltip="Your local history best score. This is stored on your device only - clearing cache or using a different device will reset this record.">
+                    0</div>
+            </div>
+        </div>
+
+        <div class="game-board-container">
+            <div class="game-container">
+                <div class="game-message">
+                    <p></p>
+                    <div class="lower">
+                        <a class="keep-playing-button">Keep going</a>
+                        <a class="retry-button">Try again</a>
+                        <div class="score-sharing"></div>
+                    </div>
+                </div>
+                <div class="grid-container">
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                </div>
+                <div class="tile-container"></div>
+            </div>
+
+            <div class="right-column">
+                <div class="chat-container" id="chat-container" data-walkthrough="chat-log">
+                    <div class="chat-header">Game Log</div>
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <!-- <div class="resize-handle"></div> -->
+                </div>
+
+                <div class="badge-container" data-walkthrough="quality-badges">
+                    <h4 class="badge-header">LLM Response Quality</h4>
+                    <div class="quality-accordion">
+                        <div class="accordion-item active">
+                            <div class="accordion-header">
+                                <span class="extraction-badge extraction-perfect">Perfect</span>
+                                <span class="accordion-toggle">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Optimal:</strong> LLM strictly follows prompt and returns only the decision. For reasoning LLMs, parser correctly splits content and reasoning parts.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span class="extraction-badge extraction-good">Pattern</span>
+                                <span class="accordion-toggle">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Good:</strong> LLM follows specific format requested in prompt. Pattern located successfully - indicates well-designed prompt and proper LLM setup.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span class="extraction-badge extraction-fair">End Detect</span>
+                                <span class="accordion-toggle">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Fair:</strong> LLM/parser cannot split reasoning and content correctly. Large reasoning chunks included but direction still found.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span class="extraction-badge extraction-poor">Text Search</span>
+                                <span class="accordion-toggle">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Poor:</strong> LLM cannot output fully due to token limits, setup problems, or unclear prompts. Direction found in reasoning but not formatted correctly.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span class="extraction-badge extraction-worst">Random</span>
+                                <span class="accordion-toggle">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Failed:</strong> LLM completely unable to output valid direction. Causes: incorrect prompts, wrong language response, invalid moves, or service offline.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-thinking" style="display: none;">
+            <h3>AI Thinking of Current Step<span class="spinner"></span></h3>
+            <div class="thinking-content"></div>
+        </div>
+
+        <div class="prompt-editor-container" style="display: block;" data-walkthrough="prompt-editor">
+            <h3>LLM Prompt Editor <span id="token-counter" class="token-counter">Tokens: calculating...</span></h3>
+            <div class="editor-tabs">
+                <button id="edit-tab" class="editor-tab active">Edit</button>
+                <button id="preview-tab" class="editor-tab">Preview</button>
+                <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" class="markdown-hint">Learn
+                    Markdown - It's like giving <span class="robot">🤖</span>
+                    glasses!</span></a>
+            </div>
+            <div id="editor-panel">
+                <textarea id="prompt-editor" rows="6"
+                    placeholder="Edit the prompt that will be sent to the LLM... (Markdown supported)"></textarea>
+            </div>
+            <div id="preview-panel" style="display: none;"></div>
+            <div class="prompt-buttons">
+                <div class="left-buttons">
+                    <button id="apply-prompt" class="game-control-button">Apply Changes</button>
+                    <button id="reset-prompt" class="game-control-button">Reset to Default</button>
+                    <span id="prompt-status" class="prompt-status"></span>
+                </div>
+                <div class="prompt-examples">
+                    <label>Quick Examples:</label>
+                    <button id="basic-prompt" class="example-button">Basic Prompt</button>
+                    <button id="advanced-prompt" class="example-button">Advanced Prompt</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Marked.js for Markdown parsing -->
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+        <div class="leaderboard-summary" id="leaderboard-summary" data-walkthrough="leaderboard">
+            <h3>Player Rankings</h3>
+            <div class="table-responsive">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <!-- <th>Win Rate</th> -->
+                            <th>Total Matches</th>
+                            <th>Avg Moves</th>
+                            <th>Avg Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard data will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Recent Matches</h3>
+            <div class="table-responsive">
+                <table class="recent-matches-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Result</th>
+                            <th>Moves</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Prompt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-matches-body">
+                        <!-- Recent matches data will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="how-to-play">
+            <h3>Game rules of 2048</h3>
+            <ul>
+                <li>Use WASD or arrow keys to move all tiles in one direction</li>
+                <li>When two tiles with the same number touch, they merge into one</li>
+                <li>Add tiles together to reach the 2048 tile</li>
+                <li>The game ends when you can't make any more moves</li>
+            </ul>
+            <p>Tune the LLM prompt to earn a higher score!</p>
+
+
+
+            <div class="game-links">
+                <p><a href="how-to-play.html" class="game-control-button">Detailed Game Guide & AI Players</a></p>
+                <p><a href="prompt-engineering.html" class="game-control-button">Learn about LLMs & Prompt
+                        Engineering</a></p>
+            </div>
+        </div>
+
+
+
+        <script src="./static/bind_polyfill.js"></script>
+        <script src="./static/litellm_config.js"></script>
+        <script src="./static/litellm_monitor.js"></script>
+        <script src="./static/vllm_config.js"></script>
+        <script src="./static/walkthrough.js"></script>
+        <script src="./static/game_manager.js"></script>
+        <script src="./static/grid.js"></script>
+        <script src="./static/tile.js"></script>
+        <script src="./static/local_storage_manager.js"></script>
+        <script src="./static/llm_interface.js"></script>
+        <script src="./static/game_stats.js"></script>
+        <script src="./static/application.js"></script>
+        <script>
+            // Initialize leaderboard on page load
+            document.addEventListener('DOMContentLoaded', function () {
+                const gameStats = new GameStats();
+                gameStats.updateLeaderboardUI();
+
+                // Add event listeners for prompt toggle buttons
+                document.addEventListener('click', function (event) {
+                    if (event.target.classList.contains('prompt-toggle')) {
+                        const promptId = event.target.getAttribute('data-prompt-id');
+                        const promptPreview = document.getElementById(promptId);
+
+                        if (promptPreview.style.display === 'none' || !promptPreview.style.display) {
+                            promptPreview.style.display = 'block';
+                            event.target.textContent = 'Hide Prompt';
+                        } else {
+                            promptPreview.style.display = 'none';
+                            event.target.textContent = 'Show Prompt';
+                        }
+                    }
+                    
+                    // Accordion functionality
+                    if (event.target.classList.contains('accordion-header') || event.target.parentElement.classList.contains('accordion-header')) {
+                        const item = event.target.closest('.accordion-item');
+                        const accordion = item.parentElement;
+                        
+                        // Close all other items
+                        accordion.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                            if (activeItem !== item) activeItem.classList.remove('active');
+                        });
+                        
+                        item.classList.toggle('active');
+                    }
+                });
+            });
+        </script>
+    </div>
+
+    <footer>
+        <p>© 2025 CUHKJC AI For The Future Project. All rights reserved.</p>
+        <p>Developed as part of the AI For The Future initiative.</p>
+    </footer>
+</body>
+
+</html>

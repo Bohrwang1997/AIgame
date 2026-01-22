@@ -1,0 +1,2004 @@
+{
+  "matches": [
+    {
+      "timestamp": "2025-06-03T09:46:37.672214",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 1.1470005512237549
+    },
+    {
+      "timestamp": "2025-06-03T09:47:05.980530",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 3.4749457836151123
+    },
+    {
+      "timestamp": "2025-06-03T09:47:09.295183",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 1.188645601272583
+    },
+    {
+      "timestamp": "2025-06-03T09:47:11.720622",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 1.1536481380462646
+    },
+    {
+      "timestamp": "2025-06-03T09:48:34.220433",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 1.6129400730133057
+    },
+    {
+      "timestamp": "2025-06-03T09:48:43.625596",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 0.9172122478485107
+    },
+    {
+      "timestamp": "2025-06-03T09:48:48.426703",
+      "player": "human",
+      "winner": "player",
+      "duration": 2.9161150455474854
+    },
+    {
+      "timestamp": "2025-06-03T09:49:44.148028",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 1.866222620010376
+    },
+    {
+      "timestamp": "2025-06-03T09:49:46.708559",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 0.7425131797790527
+    },
+    {
+      "timestamp": "2025-06-03T09:49:50.061017",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 2.398061990737915
+    },
+    {
+      "timestamp": "2025-06-03T09:49:51.340592",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 0.2910594940185547
+    },
+    {
+      "timestamp": "2025-06-03T09:49:53.229696",
+      "player": "human",
+      "winner": "player",
+      "duration": 0.35826587677001953
+    },
+    {
+      "timestamp": "2025-06-03T09:51:54.913676",
+      "player": "human",
+      "winner": "player",
+      "duration": 2.7380166053771973
+    },
+    {
+      "timestamp": "2025-06-03T09:53:13.007306",
+      "player": "human",
+      "winner": "player",
+      "duration": 6.186145067214966
+    },
+    {
+      "timestamp": "2025-06-03T10:09:09.047114",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.3242127895355225
+    },
+    {
+      "timestamp": "2025-06-03T10:09:18.268462",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.28754115104675293
+    },
+    {
+      "timestamp": "2025-06-03T10:09:21.629574",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3953428268432617
+    },
+    {
+      "timestamp": "2025-06-03T10:09:29.603409",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.0004954338073730469
+    },
+    {
+      "timestamp": "2025-06-03T10:09:31.656382",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.37682294845581055
+    },
+    {
+      "timestamp": "2025-06-03T10:09:32.294524",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.136077880859375
+    },
+    {
+      "timestamp": "2025-06-03T10:09:34.338247",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.17175626754760742
+    },
+    {
+      "timestamp": "2025-06-03T10:09:35.370596",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.14964985847473145
+    },
+    {
+      "timestamp": "2025-06-03T10:24:48.491117",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.5177648067474365
+    },
+    {
+      "timestamp": "2025-06-03T10:31:17.723461",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.3567092418670654
+    },
+    {
+      "timestamp": "2025-06-03T10:31:39.120460",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.5752437114715576
+    },
+    {
+      "timestamp": "2025-06-03T10:32:00.131747",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.47261714935302734
+    },
+    {
+      "timestamp": "2025-06-03T10:32:10.064661",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.480510950088501
+    },
+    {
+      "timestamp": "2025-06-03T10:32:15.053993",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.4291858673095703
+    },
+    {
+      "timestamp": "2025-06-03T10:33:29.323733",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.3421897888183594
+    },
+    {
+      "timestamp": "2025-06-03T10:35:22.654294",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 30.42955255508423
+    },
+    {
+      "timestamp": "2025-06-03T10:35:30.661358",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 0.7268109321594238
+    },
+    {
+      "timestamp": "2025-06-03T10:35:33.354503",
+      "player": "human",
+      "winner": "player",
+      "duration": 0.7139666080474854
+    },
+    {
+      "timestamp": "2025-06-03T10:50:44.638246",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.3066697120666504
+    },
+    {
+      "timestamp": "2025-06-03T10:50:54.201668",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3926701545715332
+    },
+    {
+      "timestamp": "2025-06-03T10:50:59.396440",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.33734798431396484
+    },
+    {
+      "timestamp": "2025-06-03T10:51:04.157034",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.42124271392822266
+    },
+    {
+      "timestamp": "2025-06-03T10:51:06.903320",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.33934783935546875
+    },
+    {
+      "timestamp": "2025-06-03T10:51:08.046270",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.29781222343444824
+    },
+    {
+      "timestamp": "2025-06-03T10:51:09.021064",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.17726778984069824
+    },
+    {
+      "timestamp": "2025-06-03T10:51:09.931527",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.1402735710144043
+    },
+    {
+      "timestamp": "2025-06-03T10:51:10.568531",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.26407289505004883
+    },
+    {
+      "timestamp": "2025-06-03T10:51:11.306836",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.0005037784576416016
+    },
+    {
+      "timestamp": "2025-06-03T10:51:12.383274",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.15576910972595215
+    },
+    {
+      "timestamp": "2025-06-03T10:51:13.540513",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.18107104301452637
+    },
+    {
+      "timestamp": "2025-06-03T10:51:28.188889",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.325366735458374
+    },
+    {
+      "timestamp": "2025-06-03T10:51:31.736011",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.31509971618652344
+    },
+    {
+      "timestamp": "2025-06-03T10:51:34.015065",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.43176913261413574
+    },
+    {
+      "timestamp": "2025-06-03T10:57:16.117450",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 2.277618169784546
+    },
+    {
+      "timestamp": "2025-06-03T10:59:10.369709",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 84.34313464164734
+    },
+    {
+      "timestamp": "2025-06-03T11:12:18.401096",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 2.5347788333892822
+    },
+    {
+      "timestamp": "2025-06-03T11:32:41.097430",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.2871057987213135
+    },
+    {
+      "timestamp": "2025-06-03T11:46:34.953457",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.016815185546875
+    },
+    {
+      "timestamp": "2025-06-03T11:46:40.982533",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.0039060115814208984
+    },
+    {
+      "timestamp": "2025-06-03T11:46:50.782409",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 0.004526615142822266
+    },
+    {
+      "timestamp": "2025-06-03T11:46:53.336309",
+      "player": "deepseek-r1:8b",
+      "winner": "player",
+      "duration": 0.03110337257385254
+    },
+    {
+      "timestamp": "2025-06-03T11:48:05.400719",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.003512859344482422
+    },
+    {
+      "timestamp": "2025-06-03T11:52:21.860386",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.309446096420288
+    },
+    {
+      "timestamp": "2025-06-03T11:53:53.866025",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.29241466522216797
+    },
+    {
+      "timestamp": "2025-06-03T11:54:44.086103",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 46.31027102470398
+    },
+    {
+      "timestamp": "2025-06-03T11:55:53.764274",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.19226932525634766
+    },
+    {
+      "timestamp": "2025-06-03T11:56:04.885420",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.19147706031799316
+    },
+    {
+      "timestamp": "2025-06-03T11:58:37.732144",
+      "player": "deepseek-r1:8b",
+      "winner": "player",
+      "duration": 142.38735246658325
+    },
+    {
+      "timestamp": "2025-06-03T12:56:52.320551",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 2.767625331878662
+    },
+    {
+      "timestamp": "2025-06-03T13:32:08.716889",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:32:24.851602",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.2646808624267578
+    },
+    {
+      "timestamp": "2025-06-03T13:32:27.630898",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.0019826889038085938
+    },
+    {
+      "timestamp": "2025-06-03T13:32:28.446731",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.003000020980834961
+    },
+    {
+      "timestamp": "2025-06-03T13:32:50.469628",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 3.0678675174713135
+    },
+    {
+      "timestamp": "2025-06-03T13:34:45.171216",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:48.554826",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.0005016326904296875
+    },
+    {
+      "timestamp": "2025-06-03T13:34:49.328785",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:49.901289",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:50.576501",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:51.259086",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:52.008464",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:52.309220",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:53.065600",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:34:53.313332",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:38:31.996135",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.3107528686523438
+    },
+    {
+      "timestamp": "2025-06-03T13:39:23.462611",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.000499725341796875
+    },
+    {
+      "timestamp": "2025-06-03T13:39:26.079360",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.0005078315734863281
+    },
+    {
+      "timestamp": "2025-06-03T13:39:26.953839",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:43:38.602637",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:48:20.771080",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0010077953338623047
+    },
+    {
+      "timestamp": "2025-06-03T13:48:30.221023",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.09092164039611816
+    },
+    {
+      "timestamp": "2025-06-03T13:50:51.084074",
+      "player": "human",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:53:17.586185",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:53:37.168748",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.009078264236450195
+    },
+    {
+      "timestamp": "2025-06-03T13:54:26.434357",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:35.262060",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0005006790161132812
+    },
+    {
+      "timestamp": "2025-06-03T13:54:44.627887",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:46.187430",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:47.097578",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:48.228496",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:48.681367",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:49.739711",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:50.084007",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:50.914039",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:51.201891",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:51.978716",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:52.241327",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:52.693211",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T13:54:53.448764",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0004990100860595703
+    },
+    {
+      "timestamp": "2025-06-03T13:54:53.713887",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0.0005054473876953125
+    },
+    {
+      "timestamp": "2025-06-03T13:55:14.927880",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 2.3058431148529053
+    },
+    {
+      "timestamp": "2025-06-03T13:56:53.949337",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 84.2461485862732
+    },
+    {
+      "timestamp": "2025-06-03T14:20:04.211466",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 64.829598903656
+    },
+    {
+      "timestamp": "2025-06-03T14:24:16.011556",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 101.08882665634155
+    },
+    {
+      "timestamp": "2025-06-03T14:33:10.423662",
+      "player": "qwen3:latest",
+      "winner": "tie",
+      "duration": 43.9705069065094
+    },
+    {
+      "timestamp": "2025-06-03T14:49:55.091630",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 2.5502676963806152
+    },
+    {
+      "timestamp": "2025-06-03T15:09:41.220439",
+      "player": "qwen3:latest",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T15:11:03.849324",
+      "player": "qwen3:latest",
+      "winner": "player",
+      "duration": 78.58929681777954
+    },
+    {
+      "timestamp": "2025-06-03T15:21:21.497820",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 38.65505504608154
+    },
+    {
+      "timestamp": "2025-06-03T15:22:08.118012",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 2.4727120399475098
+    },
+    {
+      "timestamp": "2025-06-03T15:22:20.575170",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3941807746887207
+    },
+    {
+      "timestamp": "2025-06-03T15:22:24.547354",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.2986936569213867
+    },
+    {
+      "timestamp": "2025-06-03T15:22:27.755120",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3148820400238037
+    },
+    {
+      "timestamp": "2025-06-03T15:22:50.087953",
+      "player": "qwen3:latest",
+      "winner": "player",
+      "duration": 17.95882773399353
+    },
+    {
+      "timestamp": "2025-06-03T16:46:48.503863",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 3.968346118927002
+    },
+    {
+      "timestamp": "2025-06-03T16:47:34.862554",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 39.38923645019531
+    },
+    {
+      "timestamp": "2025-06-03T16:50:46.233953",
+      "player": "qwen3:latest",
+      "winner": "player",
+      "duration": 127.72709774971008
+    },
+    {
+      "timestamp": "2025-06-03T16:51:14.619786",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.1677238941192627
+    },
+    {
+      "timestamp": "2025-06-03T16:58:40.477720",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:41.624424",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:42.154247",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:42.983105",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:43.264830",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:43.990254",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:44.264645",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:45.028402",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:45.292915",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:45.696531",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:46.456441",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:46.742086",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:47.501084",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0.0010066032409667969
+    },
+    {
+      "timestamp": "2025-06-03T16:58:47.749689",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:48.241389",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0004968643188476562
+    },
+    {
+      "timestamp": "2025-06-03T16:58:49.096197",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:49.355976",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:50.072849",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:50.338183",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:50.634700",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:51.314400",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:58:51.693961",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.000507354736328125
+    },
+    {
+      "timestamp": "2025-06-03T16:58:52.382115",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:00.256381",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:01.044208",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:01.386151",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:02.128760",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:02.403710",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:03.193250",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:03.455126",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0005040168762207031
+    },
+    {
+      "timestamp": "2025-06-03T16:59:03.932731",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:07.286034",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:13.763586",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.19565033912658691
+    },
+    {
+      "timestamp": "2025-06-03T16:59:14.404107",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0030121803283691406
+    },
+    {
+      "timestamp": "2025-06-03T16:59:14.670642",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.004018545150756836
+    },
+    {
+      "timestamp": "2025-06-03T16:59:15.073760",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:15.929824",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0025339126586914062
+    },
+    {
+      "timestamp": "2025-06-03T16:59:16.440187",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.005544900894165039
+    },
+    {
+      "timestamp": "2025-06-03T16:59:17.643534",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.002530336380004883
+    },
+    {
+      "timestamp": "2025-06-03T16:59:18.190530",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.0015006065368652344
+    },
+    {
+      "timestamp": "2025-06-03T16:59:20.353289",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0005037784576416016
+    },
+    {
+      "timestamp": "2025-06-03T16:59:20.900802",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.002582073211669922
+    },
+    {
+      "timestamp": "2025-06-03T16:59:21.804968",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0009980201721191406
+    },
+    {
+      "timestamp": "2025-06-03T16:59:22.168448",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0014874935150146484
+    },
+    {
+      "timestamp": "2025-06-03T16:59:22.962739",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0025107860565185547
+    },
+    {
+      "timestamp": "2025-06-03T16:59:23.423392",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0020067691802978516
+    },
+    {
+      "timestamp": "2025-06-03T16:59:24.216084",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002997875213623047
+    },
+    {
+      "timestamp": "2025-06-03T16:59:26.269687",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.004500150680541992
+    },
+    {
+      "timestamp": "2025-06-03T16:59:27.124825",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.004522562026977539
+    },
+    {
+      "timestamp": "2025-06-03T16:59:27.420408",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.003011465072631836
+    },
+    {
+      "timestamp": "2025-06-03T16:59:28.171138",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:28.437252",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002012968063354492
+    },
+    {
+      "timestamp": "2025-06-03T16:59:28.822526",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0025055408477783203
+    },
+    {
+      "timestamp": "2025-06-03T16:59:29.597376",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.004500150680541992
+    },
+    {
+      "timestamp": "2025-06-03T16:59:29.854730",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:30.214147",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020182132720947266
+    },
+    {
+      "timestamp": "2025-06-03T16:59:30.907362",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0015113353729248047
+    },
+    {
+      "timestamp": "2025-06-03T16:59:31.172039",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.003538846969604492
+    },
+    {
+      "timestamp": "2025-06-03T16:59:31.517091",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0025110244750976562
+    },
+    {
+      "timestamp": "2025-06-03T16:59:40.425725",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0040242671966552734
+    },
+    {
+      "timestamp": "2025-06-03T16:59:41.168578",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0029976367950439453
+    },
+    {
+      "timestamp": "2025-06-03T16:59:41.415785",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.003998756408691406
+    },
+    {
+      "timestamp": "2025-06-03T16:59:41.810936",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.002009153366088867
+    },
+    {
+      "timestamp": "2025-06-03T16:59:42.558632",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0015134811401367188
+    },
+    {
+      "timestamp": "2025-06-03T16:59:42.821719",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.0020046234130859375
+    },
+    {
+      "timestamp": "2025-06-03T16:59:43.218516",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.001519918441772461
+    },
+    {
+      "timestamp": "2025-06-03T16:59:43.961461",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:44.353557",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.005520820617675781
+    },
+    {
+      "timestamp": "2025-06-03T16:59:45.082888",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0035278797149658203
+    },
+    {
+      "timestamp": "2025-06-03T16:59:45.455087",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002026081085205078
+    },
+    {
+      "timestamp": "2025-06-03T16:59:46.148949",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0035309791564941406
+    },
+    {
+      "timestamp": "2025-06-03T16:59:46.416071",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.005692958831787109
+    },
+    {
+      "timestamp": "2025-06-03T16:59:46.711235",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0015223026275634766
+    },
+    {
+      "timestamp": "2025-06-03T16:59:47.416408",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0030219554901123047
+    },
+    {
+      "timestamp": "2025-06-03T16:59:47.714578",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.0025146007537841797
+    },
+    {
+      "timestamp": "2025-06-03T16:59:48.387035",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.002516508102416992
+    },
+    {
+      "timestamp": "2025-06-03T16:59:48.652330",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.005044460296630859
+    },
+    {
+      "timestamp": "2025-06-03T16:59:48.854569",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0030167102813720703
+    },
+    {
+      "timestamp": "2025-06-03T16:59:49.085797",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020215511322021484
+    },
+    {
+      "timestamp": "2025-06-03T16:59:49.533657",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.001500844955444336
+    },
+    {
+      "timestamp": "2025-06-03T16:59:50.370101",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T16:59:50.705476",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020003318786621094
+    },
+    {
+      "timestamp": "2025-06-03T16:59:51.543823",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0005021095275878906
+    },
+    {
+      "timestamp": "2025-06-03T16:59:51.904269",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.00201416015625
+    },
+    {
+      "timestamp": "2025-06-03T16:59:52.722991",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0030324459075927734
+    },
+    {
+      "timestamp": "2025-06-03T16:59:53.021280",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002016305923461914
+    },
+    {
+      "timestamp": "2025-06-03T17:06:14.964930",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 2.412752389907837
+    },
+    {
+      "timestamp": "2025-06-03T17:06:17.427896",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.13495755195617676
+    },
+    {
+      "timestamp": "2025-06-03T17:06:19.563270",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.11941981315612793
+    },
+    {
+      "timestamp": "2025-06-03T17:06:22.264609",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3825187683105469
+    },
+    {
+      "timestamp": "2025-06-03T17:06:24.756436",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.47770142555236816
+    },
+    {
+      "timestamp": "2025-06-03T17:06:27.440836",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.3655579090118408
+    },
+    {
+      "timestamp": "2025-06-03T17:06:29.855808",
+      "player": "gemma3:latest",
+      "winner": "tie",
+      "duration": 0.39642810821533203
+    },
+    {
+      "timestamp": "2025-06-03T17:06:32.447960",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.2716825008392334
+    },
+    {
+      "timestamp": "2025-06-03T17:06:34.986327",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.5229973793029785
+    },
+    {
+      "timestamp": "2025-06-03T17:06:37.921680",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.6003322601318359
+    },
+    {
+      "timestamp": "2025-06-03T17:06:40.181214",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.23814964294433594
+    },
+    {
+      "timestamp": "2025-06-03T17:06:42.985979",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.47951745986938477
+    },
+    {
+      "timestamp": "2025-06-03T17:06:45.253891",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.2486402988433838
+    },
+    {
+      "timestamp": "2025-06-03T17:06:47.876374",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.2905406951904297
+    },
+    {
+      "timestamp": "2025-06-03T17:06:50.160478",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.27171945571899414
+    },
+    {
+      "timestamp": "2025-06-03T17:06:52.989786",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.5097842216491699
+    },
+    {
+      "timestamp": "2025-06-03T17:06:55.264393",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.24994373321533203
+    },
+    {
+      "timestamp": "2025-06-03T17:06:58.004934",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.4182851314544678
+    },
+    {
+      "timestamp": "2025-06-03T17:07:00.231919",
+      "player": "gemma3:latest",
+      "winner": "player",
+      "duration": 0.21046781539916992
+    },
+    {
+      "timestamp": "2025-06-03T17:07:03.015914",
+      "player": "gemma3:latest",
+      "winner": "dealer",
+      "duration": 0.46068477630615234
+    },
+    {
+      "timestamp": "2025-06-03T17:08:41.443692",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 67.43716955184937
+    },
+    {
+      "timestamp": "2025-06-03T17:09:08.755760",
+      "player": "qwen3:latest",
+      "winner": "player",
+      "duration": 24.977498292922974
+    },
+    {
+      "timestamp": "2025-06-03T17:11:38.879844",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:39.912841",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:41.241048",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0010046958923339844
+    },
+    {
+      "timestamp": "2025-06-03T17:11:42.257245",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:43.583697",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0005064010620117188
+    },
+    {
+      "timestamp": "2025-06-03T17:11:44.601385",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:45.931049",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:46.950569",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:48.278178",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:49.301581",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:50.630444",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0005002021789550781
+    },
+    {
+      "timestamp": "2025-06-03T17:11:51.649699",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0004987716674804688
+    },
+    {
+      "timestamp": "2025-06-03T17:11:52.975943",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:53.996491",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:55.324400",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0.0004999637603759766
+    },
+    {
+      "timestamp": "2025-06-03T17:11:56.345170",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:57.672445",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:11:58.695899",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:00.025375",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:01.045694",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:02.368358",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:03.391806",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0.0005033016204833984
+    },
+    {
+      "timestamp": "2025-06-03T17:12:04.720849",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.00049591064453125
+    },
+    {
+      "timestamp": "2025-06-03T17:12:05.742484",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:07.068650",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:08.089904",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:09.420321",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:10.436547",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0.0004999637603759766
+    },
+    {
+      "timestamp": "2025-06-03T17:12:11.763392",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:12.781224",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:14.108714",
+      "player": "monte_carlo",
+      "winner": "tie",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:15.134692",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:16.462801",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:17.483243",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:18.812151",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:19.831993",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:21.161818",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:22.178707",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:23.504081",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:24.522438",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:25.858479",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0005106925964355469
+    },
+    {
+      "timestamp": "2025-06-03T17:12:26.876058",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:28.199244",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:29.218573",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:30.543596",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:31.565497",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:32.893398",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:33.912426",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0.0004966259002685547
+    },
+    {
+      "timestamp": "2025-06-03T17:12:35.237689",
+      "player": "monte_carlo",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:12:36.262161",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:13:00.724575",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.08535981178283691
+    },
+    {
+      "timestamp": "2025-06-03T17:13:01.755222",
+      "player": "deep_q",
+      "winner": "tie",
+      "duration": 0.0035185813903808594
+    },
+    {
+      "timestamp": "2025-06-03T17:13:03.084428",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0030126571655273438
+    },
+    {
+      "timestamp": "2025-06-03T17:13:04.104824",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.00200653076171875
+    },
+    {
+      "timestamp": "2025-06-03T17:13:05.430550",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0020020008087158203
+    },
+    {
+      "timestamp": "2025-06-03T17:13:06.450439",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.001997709274291992
+    },
+    {
+      "timestamp": "2025-06-03T17:13:07.777765",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0015053749084472656
+    },
+    {
+      "timestamp": "2025-06-03T17:13:08.800651",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002498149871826172
+    },
+    {
+      "timestamp": "2025-06-03T17:13:10.125360",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002034425735473633
+    },
+    {
+      "timestamp": "2025-06-03T17:13:11.143518",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020182132720947266
+    },
+    {
+      "timestamp": "2025-06-03T17:13:12.468297",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0025343894958496094
+    },
+    {
+      "timestamp": "2025-06-03T17:13:13.486914",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020058155059814453
+    },
+    {
+      "timestamp": "2025-06-03T17:13:14.812219",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.001512289047241211
+    },
+    {
+      "timestamp": "2025-06-03T17:13:15.834508",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0015189647674560547
+    },
+    {
+      "timestamp": "2025-06-03T17:13:17.157631",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:13:18.180090",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002042055130004883
+    },
+    {
+      "timestamp": "2025-06-03T17:13:19.509724",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020248889923095703
+    },
+    {
+      "timestamp": "2025-06-03T17:13:20.528994",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0005095005035400391
+    },
+    {
+      "timestamp": "2025-06-03T17:13:21.858401",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:13:22.879708",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-03T17:13:24.206475",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0025331974029541016
+    },
+    {
+      "timestamp": "2025-06-03T17:13:25.222443",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0025169849395751953
+    },
+    {
+      "timestamp": "2025-06-03T17:13:26.543574",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0015158653259277344
+    },
+    {
+      "timestamp": "2025-06-03T17:13:27.566685",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0010073184967041016
+    },
+    {
+      "timestamp": "2025-06-03T17:13:28.905464",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0020225048065185547
+    },
+    {
+      "timestamp": "2025-06-03T17:13:29.924071",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0020072460174560547
+    },
+    {
+      "timestamp": "2025-06-03T17:13:31.253504",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002011537551879883
+    },
+    {
+      "timestamp": "2025-06-03T17:13:32.272288",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0020074844360351562
+    },
+    {
+      "timestamp": "2025-06-03T17:13:33.599783",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.004002809524536133
+    },
+    {
+      "timestamp": "2025-06-03T17:13:34.619010",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002008676528930664
+    },
+    {
+      "timestamp": "2025-06-03T17:13:35.951490",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002491474151611328
+    },
+    {
+      "timestamp": "2025-06-03T17:13:36.970136",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0020017623901367188
+    },
+    {
+      "timestamp": "2025-06-03T17:13:38.311249",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0015168190002441406
+    },
+    {
+      "timestamp": "2025-06-03T17:13:39.330517",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002018451690673828
+    },
+    {
+      "timestamp": "2025-06-03T17:13:40.657335",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0030252933502197266
+    },
+    {
+      "timestamp": "2025-06-03T17:13:41.684026",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.006013631820678711
+    },
+    {
+      "timestamp": "2025-06-03T17:13:43.024020",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.0025072097778320312
+    },
+    {
+      "timestamp": "2025-06-03T17:13:44.043246",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002516031265258789
+    },
+    {
+      "timestamp": "2025-06-03T17:13:45.367157",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.0019991397857666016
+    },
+    {
+      "timestamp": "2025-06-03T17:13:46.393092",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.001994609832763672
+    },
+    {
+      "timestamp": "2025-06-03T17:13:47.719023",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.002001047134399414
+    },
+    {
+      "timestamp": "2025-06-03T17:13:48.746789",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.007559537887573242
+    },
+    {
+      "timestamp": "2025-06-03T17:13:50.082703",
+      "player": "deep_q",
+      "winner": "player",
+      "duration": 0.002017498016357422
+    },
+    {
+      "timestamp": "2025-06-03T17:13:51.106635",
+      "player": "deep_q",
+      "winner": "dealer",
+      "duration": 0.006022214889526367
+    },
+    {
+      "timestamp": "2025-06-10T10:53:03.832618",
+      "player": "human",
+      "winner": "dealer",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-10T10:53:43.128151",
+      "player": "qwen3:latest",
+      "winner": "player",
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-10T10:53:57.933826",
+      "player": "qwen3:latest",
+      "winner": "dealer",
+      "duration": 48.45622158050537
+    },
+    {
+      "timestamp": "2025-06-10T10:55:04.112343",
+      "player": "monte_carlo",
+      "winner": "dealer",
+      "duration": 0.0010085105895996094
+    }
+  ],
+  "players": {
+    "human": {
+      "wins": 5,
+      "losses": 13,
+      "ties": 1
+    },
+    "gemma3:latest": {
+      "wins": 27,
+      "losses": 56,
+      "ties": 6
+    },
+    "qwen3:latest": {
+      "wins": 5,
+      "losses": 10,
+      "ties": 2
+    },
+    "deepseek-r1:8b": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 0
+    },
+    "monte_carlo": {
+      "wins": 39,
+      "losses": 56,
+      "ties": 6
+    },
+    "deep_q": {
+      "wins": 34,
+      "losses": 59,
+      "ties": 7
+    }
+  }
+}

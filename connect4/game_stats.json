@@ -1,0 +1,230 @@
+{
+  "matches": [
+    {
+      "timestamp": "2025-06-05T13:10:33.116896",
+      "player1": "human",
+      "player2": "human",
+      "winner": 1,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T13:11:39.764663",
+      "player1": "human",
+      "player2": "llm",
+      "winner": 1,
+      "duration": 9.557926416397095
+    },
+    {
+      "timestamp": "2025-06-05T13:16:05.408866",
+      "player1": "human",
+      "player2": "human",
+      "winner": 0,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T13:23:06.281195",
+      "player1": "human",
+      "player2": "human",
+      "winner": 0,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T13:26:20.977680",
+      "player1": "human",
+      "player2": "llm",
+      "winner": 1,
+      "duration": 5.398800849914551
+    },
+    {
+      "timestamp": "2025-06-05T13:47:10.206588",
+      "player1": "human",
+      "player2": "human",
+      "winner": 2,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T14:06:00.227095",
+      "player1": "human",
+      "player2": "human",
+      "winner": 1,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T14:07:44.419653",
+      "player1": "human",
+      "player2": "llm",
+      "winner": 1,
+      "duration": 23.96067786216736
+    },
+    {
+      "timestamp": "2025-06-05T14:33:50.143452",
+      "player1": "human",
+      "player2": "human",
+      "winner": 1,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-05T14:53:51.681878",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 3.1189191341400146
+    },
+    {
+      "timestamp": "2025-06-05T14:53:56.648985",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 0.7376468181610107
+    },
+    {
+      "timestamp": "2025-06-05T14:54:00.314147",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 0.606062650680542
+    },
+    {
+      "timestamp": "2025-06-05T15:02:25.253926",
+      "player1": "human",
+      "player2": "qwen3:latest",
+      "winner": 1,
+      "duration": 14.305920600891113
+    },
+    {
+      "timestamp": "2025-06-05T15:07:08.526463",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 3.1567347049713135
+    },
+    {
+      "timestamp": "2025-06-06T15:11:53.092253",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 2.1354269981384277
+    },
+    {
+      "timestamp": "2025-06-06T15:11:59.355249",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 2,
+      "duration": 2.6801860332489014
+    },
+    {
+      "timestamp": "2025-06-06T15:12:09.056913",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 1.2646417617797852
+    },
+    {
+      "timestamp": "2025-06-06T15:12:15.775391",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 2,
+      "duration": 3.271428346633911
+    },
+    {
+      "timestamp": "2025-06-06T15:15:21.705668",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 2,
+      "duration": 4.227826118469238
+    },
+    {
+      "timestamp": "2025-06-06T15:15:40.221526",
+      "player1": "human",
+      "player2": "gemma3:latest",
+      "winner": 1,
+      "duration": 2.794785499572754
+    },
+    {
+      "timestamp": "2025-06-06T15:15:55.759747",
+      "player1": "gemma3:latest",
+      "player2": "human",
+      "winner": 2,
+      "duration": 4.614927530288696
+    },
+    {
+      "timestamp": "2025-06-06T15:16:56.670699",
+      "player1": "gemma3:latest",
+      "player2": "human",
+      "winner": 2,
+      "duration": 18.505176782608032
+    },
+    {
+      "timestamp": "2025-06-06T15:55:40.622457",
+      "player1": "human",
+      "player2": "gemma3:12b",
+      "winner": 2,
+      "duration": 17.966434478759766
+    },
+    {
+      "timestamp": "2025-06-06T15:57:32.394136",
+      "player1": "human",
+      "player2": "gemma3:12b",
+      "winner": 1,
+      "duration": 3.262868881225586
+    },
+    {
+      "timestamp": "2025-06-06T16:34:07.759596",
+      "player1": "human",
+      "player2": "deepseek-r1:latest",
+      "winner": 0,
+      "duration": 0
+    },
+    {
+      "timestamp": "2025-06-06T16:41:16.698447",
+      "player1": "human",
+      "player2": "gemma3:12b",
+      "winner": 2,
+      "duration": 31.84078335762024
+    },
+    {
+      "timestamp": "2025-06-06T16:52:42.834651",
+      "player1": "human",
+      "player2": "gemma3:12b",
+      "winner": 1,
+      "duration": 21.020825624465942
+    }
+  ],
+  "players": {
+    "human": {
+      "wins": 19,
+      "losses": 9,
+      "ties": 5
+    },
+    "gemma3:latest": {
+      "wins": 3,
+      "losses": 9,
+      "ties": 0
+    },
+    "qwen3:latest": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 0
+    },
+    "deepseek-r1:8b": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    },
+    "llm": {
+      "wins": 0,
+      "losses": 3,
+      "ties": 0
+    },
+    "gemma3:12b": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 0
+    },
+    "deepseek-r1:latest": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 1
+    }
+  }
+}

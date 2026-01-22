@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Blackjack</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c3e50;
+            color: white;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-content {
+            background-color: #34495e;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+        
+        .modal-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .progress-container {
+            margin: 15px 0;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            background-color: #2c3e50;
+            border-radius: 4px;
+            height: 20px;
+            margin-top: 5px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #3498db;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #f1c40f;
+        }
+        
+        .main-container {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .game-container {
+            background-color: #27ae60;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            flex: 3;
+        }
+        
+        .chat-container {
+            background-color: #34495e;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        
+        .chat-header {
+            padding: 10px;
+            background-color: #2c3e50;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 90%;
+            word-break: break-word;
+        }
+        
+        .system-message {
+            background-color: #7f8c8d;
+            align-self: center;
+            font-style: italic;
+            font-size: 0.9em;
+            color: #ecf0f1;
+        }
+        
+        .dealer-message {
+            background-color: #e74c3c;
+            align-self: flex-start;
+        }
+        
+        .player-message {
+            background-color: #3498db;
+            align-self: flex-end;
+        }
+        
+        .game-action {
+            background-color: #8e44ad;
+            align-self: center;
+            font-weight: bold;
+        }
+        
+        .game-state {
+            background-color: #2ecc71;
+            align-self: center;
+            color: #2c3e50;
+        }
+        
+        .game-result {
+            background-color: #f39c12;
+            align-self: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .message-header {
+            font-size: 0.8em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .message-error {
+            font-size: 0.8em;
+            color: #e74c3c;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .dealer-thinking {
+            background-color: #c0392b;
+            align-self: flex-start;
+            max-width: 95%;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        
+        .player-thinking {
+            background-color: #2980b9;
+            align-self: flex-end;
+            max-width: 95%;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        
+        .thinking-content {
+            margin: 0;
+            padding: 5px;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        
+        .thinking-toggle {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: none;
+            color: white;
+            padding: 3px 8px;
+            font-size: 0.8em;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .thinking-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .hand {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+        
+        .hand h2 {
+            margin-top: 0;
+        }
+        
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .card {
+            width: 80px;
+            height: 120px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card.hidden {
+            background-color: #3498db;
+            color: #3498db;
+        }
+        
+        .hearts, .diamonds {
+            color: red;
+        }
+        
+        .clubs, .spades {
+            color: black;
+        }
+        
+        .card-suit {
+            font-size: 24px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button, .leaderboard-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        #start-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        #hit-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #stand-btn {
+            background-color: #f1c40f;
+            color: #2c3e50;
+        }
+        
+        .leaderboard-btn {
+            background-color: #9b59b6;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .game-message {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+        
+        .loading {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .settings {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .settings h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .settings-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .settings-row label {
+            margin-right: 10px;
+        }
+        
+        select {
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #95a5a6;
+            padding: 20px 0;
+            border-top: 1px solid #7f8c8d;
+        }
+        
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>LLM Blackjack</h1>
+    
+    <div class="main-container">
+        <div class="chat-container">
+            <div class="chat-header">LLM Thinking Process</div>
+            <div class="chat-messages" id="chat-messages"></div>
+        </div>
+        
+        <div class="game-container">
+            <div class="settings">
+                <h2>Game Settings</h2>
+                <div class="settings-row">
+                    <label for="player-type">Player:</label>
+                    <select id="player-type">
+                        <option value="human">Human</option>
+                        <option value="llm">LLM</option>
+                        <option value="monte_carlo">Monte Carlo</option>
+                        <option value="deep_q">Deep Q-Learning</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <label for="llm-model">LLM Model:</label>
+                    <select id="llm-model">
+                        <option value="gemma3:latest">Gemma 3</option>
+                        <option value="qwen3:latest">Qwen 3</option>
+                        <option value="deepseek-r1:8b">DeepSeek-R1 8B</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="hand">
+                <h2>Dealer's Hand <span id="dealer-value"></span></h2>
+                <div class="cards" id="dealer-cards"></div>
+            </div>
+            
+            <div class="hand">
+                <h2>Player's Hand <span id="player-value"></span></h2>
+                <div class="cards" id="player-cards"></div>
+            </div>
+            
+            <div class="game-message" id="message"></div>
+            
+            <div class="loading">
+                <div class="spinner" id="spinner"></div>
+                <div id="loading-text"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="start-btn">New Game</button>
+                <button id="auto-run-btn">Auto Run</button>
+                <button id="hit-btn" disabled>Hit</button>
+                <button id="stand-btn" disabled>Stand</button>
+                <a href="/leaderboard" class="leaderboard-btn">Leaderboard</a>
+            </div>
+            
+            <!-- Auto Run Modal -->
+            <div id="auto-run-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h3>Auto Run Games</h3>
+                    <div class="modal-form">
+                        <div class="form-group">
+                            <label for="num-games">Number of Games:</label>
+                            <input type="number" id="num-games" min="1" max="100" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="delay-between-games">Delay Between Games (seconds):</label>
+                            <input type="number" id="delay-between-games" min="1" max="10" value="2">
+                        </div>
+                        <div class="progress-container" style="display: none;">
+                            <div class="progress-label">Progress: <span id="progress-text">0/0</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="progress-bar"></div>
+                            </div>
+                        </div>
+                        <button id="start-auto-run">Start</button>
+                        <button id="stop-auto-run" style="display: none;">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2025 CUHKJC AI For the Future E-Platform Team</p>
+        <p>
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+    
+    <script>
+        // Set a global timeout for fetch requests
+        const FETCH_TIMEOUT = 120000; // 120 seconds (2 minutes)
+
+        // Create a timeout-aware fetch function
+        async function fetchWithTimeout(url, options = {}) {
+            const controller = new AbortController();
+            const { signal } = controller;
+            
+            // Add the abort signal to the fetch options
+            const fetchOptions = { ...options, signal };
+            
+            // Create a timeout that will abort the fetch
+            const timeout = setTimeout(() => {
+                controller.abort();
+                console.warn(`Request to ${url} timed out after ${FETCH_TIMEOUT/1000} seconds`);
+            }, FETCH_TIMEOUT);
+            
+            try {
+                // Attempt the fetch with the timeout
+                const response = await fetch(url, fetchOptions);
+                clearTimeout(timeout);
+                return response;
+            } catch (error) {
+                clearTimeout(timeout);
+                if (error.name === 'AbortError') {
+                    console.error(`Request to ${url} was aborted due to timeout`);
+                    throw new Error(`Request timed out after ${FETCH_TIMEOUT/1000} seconds`);
+                }
+                throw error;
+            }
+        }
+        
+        // DOM elements
+        const dealerCards = document.getElementById('dealer-cards');
+        const playerCards = document.getElementById('player-cards');
+        const dealerValue = document.getElementById('dealer-value');
+        const playerValue = document.getElementById('player-value');
+        const message = document.getElementById('message');
+        const chatMessages = document.getElementById('chat-messages');
+        const startBtn = document.getElementById('start-btn');
+        const hitBtn = document.getElementById('hit-btn');
+        const standBtn = document.getElementById('stand-btn');
+        const spinner = document.getElementById('spinner');
+        const loadingText = document.getElementById('loading-text');
+        const playerType = document.getElementById('player-type');
+        const llmModel = document.getElementById('llm-model');
+        
+        // Card suit symbols
+        const suitSymbols = {
+            'hearts': '♥',
+            'diamonds': '♦',
+            'clubs': '♣',
+            'spades': '♠'
+        };
+        
+        // Game state
+        let gameInProgress = false;
+        
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        hitBtn.addEventListener('click', playerHit);
+        standBtn.addEventListener('click', playerStand);
+        llmModel.addEventListener('change', setLLMModel);
+        playerType.addEventListener('change', updatePlayerTypeUI);
+        
+        // Auto run functionality
+        const autoRunBtn = document.getElementById('auto-run-btn');
+        const autoRunModal = document.getElementById('auto-run-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const startAutoRunBtn = document.getElementById('start-auto-run');
+        const stopAutoRunBtn = document.getElementById('stop-auto-run');
+        const progressContainer = document.querySelector('.progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        // Auto run state
+        let autoRunInProgress = false;
+        let autoRunGameCount = 0;
+        let autoRunTotalGames = 0;
+        let autoRunDelay = 2;
+        let autoRunStopRequested = false;
+        
+        // Auto run event listeners
+        autoRunBtn.addEventListener('click', showAutoRunModal);
+        closeModal.addEventListener('click', hideAutoRunModal);
+        startAutoRunBtn.addEventListener('click', startAutoRun);
+        stopAutoRunBtn.addEventListener('click', stopAutoRun);
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === autoRunModal) {
+                hideAutoRunModal();
+            }
+        });
+        
+        // Load available models and initialize UI
+        loadModels();
+        updatePlayerTypeUI();
+        
+        // Load available models from the server
+        async function loadModels() {
+            try {
+                const response = await fetch('/api/models');
+                const data = await response.json();
+                
+                // Only load models if we're not using RL algorithms
+                if (playerType.value !== 'monte_carlo' && playerType.value !== 'deep_q') {
+                    if (data.models && data.models.length > 0) {
+                        // Clear existing options
+                        llmModel.innerHTML = '';
+                        
+                        // Add available models
+                        data.models.forEach(model => {
+                            const option = document.createElement('option');
+                            option.value = model;
+                            option.textContent = model;
+                            llmModel.appendChild(option);
+                        });
+                        
+                        // Restore previous selection if available
+                        if (llmModel.dataset.previousSelection) {
+                            llmModel.value = llmModel.dataset.previousSelection;
+                            delete llmModel.dataset.previousSelection;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading models:', error);
+            }
+        }
+        
+        // Set the LLM model
+        async function setLLMModel() {
+            const model = llmModel.value;
+            
+            try {
+                const response = await fetch('/api/set-model', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ model })
+                });
+                
+                const data = await response.json();
+                if (!data.success) {
+                    console.error('Error setting model:', data.error);
+                }
+            } catch (error) {
+                console.error('Error setting model:', error);
+            }
+        }
+        
+        // Start a new game
+        async function startGame() {
+            showLoading('Starting new game...');
+            
+            // Clear chat messages
+            chatMessages.innerHTML = '';
+            
+            // Log game start with selected player type
+            const playerTypeValue = playerType.value;
+            console.log(`Starting new game. Player: ${playerTypeValue}, Model: ${llmModel.value}`);
+            
+            try {
+                const startTime = performance.now();
+                const response = await fetchWithTimeout('/api/start-game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ player_type: playerTypeValue })
+                });
+                
+                const gameState = await response.json();
+                const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+                console.log(`Game started in ${duration}s. Response:`, gameState);
+                
+                updateGameState(gameState);
+                
+                gameInProgress = true;
+                
+                // Only enable buttons if human is playing
+                if (playerType.value === 'human') {
+                    hitBtn.disabled = false;
+                    standBtn.disabled = false;
+                }
+                
+                // If game is already over (e.g., blackjack), update UI
+                if (gameState.game_over) {
+                    gameInProgress = false;
+                    hitBtn.disabled = true;
+                    standBtn.disabled = true;
+                }
+            } catch (error) {
+                console.error('Error starting game:', error);
+                message.textContent = 'Error starting game. Please try again.';
+                
+                // Add error message to chat
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message system-message';
+                errorMsg.textContent = `Error: ${error.message}`;
+                chatMessages.appendChild(errorMsg);
+            }
+            
+            hideLoading();
+        }
+        
+        // Player takes another card
+        async function playerHit() {
+            if (!gameInProgress) return;
+            
+            showLoading('Taking a card...');
+            console.log('Player hit action started');
+            
+            try {
+                const startTime = performance.now();
+                const response = await fetchWithTimeout('/api/player-hit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const gameState = await response.json();
+                const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+                console.log(`Player hit completed in ${duration}s. Response:`, gameState);
+                
+                updateGameState(gameState);
+            } catch (error) {
+                console.error('Error hitting:', error);
+                message.textContent = 'Error taking a card. Please try again.';
+                
+                // Add error message to chat
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message system-message';
+                errorMsg.textContent = `Error: ${error.message}`;
+                chatMessages.appendChild(errorMsg);
+            }
+            
+            hideLoading();
+        }
+        
+        // Player stands
+        async function playerStand() {
+            if (!gameInProgress) return;
+            
+            showLoading('Dealer is thinking...');
+            console.log('Player stand action started - dealer will now play');
+            
+            try {
+                const startTime = performance.now();
+                const response = await fetchWithTimeout('/api/player-stand', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const gameState = await response.json();
+                const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+                console.log(`Dealer play completed in ${duration}s. Response:`, gameState);
+                
+                updateGameState(gameState);
+            } catch (error) {
+                console.error('Error standing:', error);
+                message.textContent = 'Error standing. Please try again.';
+                
+                // Add error message to chat
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message system-message';
+                errorMsg.textContent = `Error: ${error.message}`;
+                chatMessages.appendChild(errorMsg);
+            }
+            
+            hideLoading();
+        }
+        
+        // Update the game state on the UI
+        function updateGameState(gameState) {
+            // Update dealer's cards
+            dealerCards.innerHTML = '';
+            gameState.dealer_hand.cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = `card ${card.hidden ? 'hidden' : card.suit}`;
+                
+                if (card.hidden) {
+                    cardElement.innerHTML = '<div class="card-rank">?</div><div class="card-suit">?</div>';
+                } else {
+                    cardElement.innerHTML = `
+                        <div class="card-rank">${card.rank}</div>
+                        <div class="card-suit">${suitSymbols[card.suit]}</div>
+                    `;
+                }
+                
+                dealerCards.appendChild(cardElement);
+            });
+            
+            // Update player's cards
+            playerCards.innerHTML = '';
+            gameState.player_hand.cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = `card ${card.suit}`;
+                cardElement.innerHTML = `
+                    <div class="card-rank">${card.rank}</div>
+                    <div class="card-suit">${suitSymbols[card.suit]}</div>
+                `;
+                playerCards.appendChild(cardElement);
+            });
+            
+            // Update hand values
+            dealerValue.textContent = `(${gameState.dealer_hand.value})`;
+            playerValue.textContent = `(${gameState.player_hand.value})`;
+            
+            // Update message
+            message.textContent = gameState.message;
+            
+            // Update conversation history
+            if (gameState.conversation_history) {
+                updateChatMessages(gameState.conversation_history);
+            }
+            
+            // Update game state
+            if (gameState.game_over) {
+                gameInProgress = false;
+                hitBtn.disabled = true;
+                standBtn.disabled = true;
+                console.log("Game is over. Final state:", gameState);
+            } else if (playerType.value !== 'human') {
+                // Keep buttons disabled when AI is playing
+                hitBtn.disabled = true;
+                standBtn.disabled = true;
+            }
+        }
+        
+        // Update chat messages
+        function updateChatMessages(history) {
+            // Clear existing messages if this is a new conversation
+            if (history.length <= 2) {
+                chatMessages.innerHTML = '';
+            }
+            
+            // Only add new messages
+            const currentMessageCount = chatMessages.children.length;
+            const newMessages = history.slice(currentMessageCount);
+            
+            newMessages.forEach(msg => {
+                const messageElement = document.createElement('div');
+                
+                // Log message to console for debugging
+                console.log('Chat message:', msg);
+                
+                if (msg.role === 'system') {
+                    // Different styling based on message type
+                    if (msg.type === 'game_action' || msg.type === 'player_action' || msg.type === 'dealer_action') {
+                        messageElement.className = 'message game-action';
+                    } else if (msg.type === 'game_state') {
+                        messageElement.className = 'message game-state';
+                    } else if (msg.type === 'game_result') {
+                        messageElement.className = 'message game-result';
+                    } else {
+                        messageElement.className = 'message system-message';
+                        
+                        // Simplify system prompts for readability
+                        if (msg.content.length > 150) {
+                            const type = msg.type === 'dealer_prompt' ? 'Dealer' : 'Player';
+                            msg.content = `${type} is thinking about their next move...`;
+                        }
+                    }
+                    
+                    messageElement.textContent = msg.content;
+                } else if (msg.role === 'dealer') {
+                    // Special styling for thinking messages
+                    if (msg.type === 'dealer_thinking') {
+                        messageElement.className = 'message dealer-thinking';
+                        
+                        // The content should already be just the thinking content
+                        let thinkingContent = msg.content;
+                        
+                        const header = document.createElement('div');
+                        header.className = 'message-header';
+                        header.textContent = `Dealer Thinking (${msg.model})`;
+                        
+                        messageElement.appendChild(header);
+                        
+                        // Create toggle button
+                        const thinkingToggle = document.createElement('button');
+                        thinkingToggle.className = 'thinking-toggle';
+                        thinkingToggle.textContent = 'Show reasoning';
+                        messageElement.appendChild(thinkingToggle);
+                        
+                        // Create collapsible panel with thinking content
+                        const thinkingPanel = document.createElement('pre');
+                        thinkingPanel.className = 'thinking-content';
+                        thinkingPanel.style.display = 'none'; // Hidden by default
+                        thinkingPanel.textContent = thinkingContent;
+                        messageElement.appendChild(thinkingPanel);
+                        
+                        // Add toggle functionality
+                        thinkingToggle.addEventListener('click', () => {
+                            if (thinkingPanel.style.display === 'none') {
+                                thinkingPanel.style.display = 'block';
+                                thinkingToggle.textContent = 'Hide reasoning';
+                            } else {
+                                thinkingPanel.style.display = 'none';
+                                thinkingToggle.textContent = 'Show reasoning';
+                            }
+                        });
+                    } else {
+                        messageElement.className = 'message dealer-message';
+                        
+                        const header = document.createElement('div');
+                        header.className = 'message-header';
+                        header.textContent = `Dealer (${msg.model})`;
+                        
+                        // Add response time if available
+                        if (msg.duration) {
+                            header.textContent += ` - ${msg.duration.toFixed(2)}s`;
+                        }
+                        
+                        // Add status indicator if not success
+                        if (msg.status && msg.status !== 'success') {
+                            header.textContent += ` [${msg.status}]`;
+                        }
+                        
+                        // Add fallback indicator
+                        if (msg.fallback) {
+                            header.textContent += ' [fallback]';
+                        }
+                        
+                        messageElement.appendChild(header);
+                        messageElement.appendChild(document.createTextNode(msg.content));
+                        
+                        // Add error message if present
+                        if (msg.error) {
+                            const errorElement = document.createElement('div');
+                            errorElement.className = 'message-error';
+                            errorElement.textContent = `Error: ${msg.error}`;
+                            messageElement.appendChild(errorElement);
+                        }
+                    }
+                } else if (msg.role === 'player') {
+                    // Special styling for thinking messages
+                    if (msg.type === 'player_thinking') {
+                        messageElement.className = 'message player-thinking';
+                        
+                        // The content should already be just the thinking content
+                        let thinkingContent = msg.content;
+                        
+                        const header = document.createElement('div');
+                        header.className = 'message-header';
+                        header.textContent = `Player Thinking (${msg.model})`;
+                        
+                        messageElement.appendChild(header);
+                        
+                        // Create toggle button
+                        const thinkingToggle = document.createElement('button');
+                        thinkingToggle.className = 'thinking-toggle';
+                        thinkingToggle.textContent = 'Show reasoning';
+                        messageElement.appendChild(thinkingToggle);
+                        
+                        // Create collapsible panel with thinking content
+                        const thinkingPanel = document.createElement('pre');
+                        thinkingPanel.className = 'thinking-content';
+                        thinkingPanel.style.display = 'none'; // Hidden by default
+                        thinkingPanel.textContent = thinkingContent;
+                        messageElement.appendChild(thinkingPanel);
+                        
+                        // Add toggle functionality
+                        thinkingToggle.addEventListener('click', () => {
+                            if (thinkingPanel.style.display === 'none') {
+                                thinkingPanel.style.display = 'block';
+                                thinkingToggle.textContent = 'Hide reasoning';
+                            } else {
+                                thinkingPanel.style.display = 'none';
+                                thinkingToggle.textContent = 'Show reasoning';
+                            }
+                        });
+                    } else {
+                        messageElement.className = 'message player-message';
+                        
+                        const header = document.createElement('div');
+                        header.className = 'message-header';
+                        header.textContent = `Player (${msg.model})`;
+                        
+                        // Add response time if available
+                        if (msg.duration) {
+                            header.textContent += ` - ${msg.duration.toFixed(2)}s`;
+                        }
+                        
+                        // Add status indicator if not success
+                        if (msg.status && msg.status !== 'success') {
+                            header.textContent += ` [${msg.status}]`;
+                        }
+                        
+                        // Add fallback indicator
+                        if (msg.fallback) {
+                            header.textContent += ' [fallback]';
+                        }
+                        
+                        messageElement.appendChild(header);
+                        messageElement.appendChild(document.createTextNode(msg.content));
+                        
+                        // Add error message if present
+                        if (msg.error) {
+                            const errorElement = document.createElement('div');
+                            errorElement.className = 'message-error';
+                            errorElement.textContent = `Error: ${msg.error}`;
+                            messageElement.appendChild(errorElement);
+                        }
+                    }
+                }
+                
+                chatMessages.appendChild(messageElement);
+            });
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Show loading spinner
+        function showLoading(text) {
+            spinner.style.display = 'block';
+            loadingText.textContent = text || 'Loading...';
+        }
+        
+        // Hide loading spinner
+        function hideLoading() {
+            spinner.style.display = 'none';
+            loadingText.textContent = '';
+        }
+        
+        // Update UI based on player type selection
+        function updatePlayerTypeUI() {
+            const selectedPlayerType = playerType.value;
+            
+            // Handle LLM model dropdown visibility
+            if (selectedPlayerType === 'monte_carlo' || selectedPlayerType === 'deep_q') {
+                // Disable LLM model selection for RL algorithms
+                llmModel.disabled = true;
+                llmModel.style.opacity = '0.5';
+                
+                // Add a placeholder option
+                if (!llmModel.querySelector('option[value="none"]')) {
+                    const placeholderOption = document.createElement('option');
+                    placeholderOption.value = 'none';
+                    placeholderOption.textContent = '--- Not Applicable ---';
+                    placeholderOption.selected = true;
+                    
+                    // Store current selection
+                    const currentSelection = llmModel.value;
+                    
+                    // Clear and add placeholder
+                    llmModel.innerHTML = '';
+                    llmModel.appendChild(placeholderOption);
+                    
+                    // Store the previous selection in a data attribute
+                    llmModel.dataset.previousSelection = currentSelection;
+                }
+            } else {
+                // Re-enable LLM model selection for human or LLM players
+                llmModel.disabled = false;
+                llmModel.style.opacity = '1';
+                
+                // Restore previous options if needed
+                if (llmModel.querySelector('option[value="none"]')) {
+                    // Reload models from server
+                    loadModels();
+                }
+            }
+            
+            // Disable auto run for human players
+            autoRunBtn.disabled = selectedPlayerType === 'human';
+            autoRunBtn.title = selectedPlayerType === 'human' ? 
+                'Auto run is only available for AI players' : 
+                'Run multiple games automatically';
+        }
+        
+        // Auto run modal functions
+        function showAutoRunModal() {
+            autoRunModal.style.display = 'block';
+        }
+        
+        function hideAutoRunModal() {
+            if (!autoRunInProgress) {
+                autoRunModal.style.display = 'none';
+            }
+        }
+        
+        // Start auto run
+        async function startAutoRun() {
+            const numGames = parseInt(document.getElementById('num-games').value);
+            autoRunDelay = parseInt(document.getElementById('delay-between-games').value);
+            
+            if (isNaN(numGames) || numGames < 1 || numGames > 100) {
+                alert('Please enter a valid number of games (1-100)');
+                return;
+            }
+            
+            if (isNaN(autoRunDelay) || autoRunDelay < 1 || autoRunDelay > 10) {
+                alert('Please enter a valid delay (1-10 seconds)');
+                return;
+            }
+            
+            // Setup auto run state
+            autoRunInProgress = true;
+            autoRunGameCount = 0;
+            autoRunTotalGames = numGames;
+            autoRunStopRequested = false;
+            
+            // Update UI
+            startAutoRunBtn.style.display = 'none';
+            stopAutoRunBtn.style.display = 'inline-block';
+            progressContainer.style.display = 'block';
+            progressText.textContent = `0/${autoRunTotalGames}`;
+            progressBar.style.width = '0%';
+            
+            // Disable other controls
+            startBtn.disabled = true;
+            playerType.disabled = true;
+            llmModel.disabled = true;
+            
+            // Run games
+            await runGames();
+        }
+        
+        // Stop auto run
+        function stopAutoRun() {
+            autoRunStopRequested = true;
+            stopAutoRunBtn.textContent = 'Stopping...';
+            stopAutoRunBtn.disabled = true;
+        }
+        
+        // Run games sequentially
+        async function runGames() {
+            while (autoRunGameCount < autoRunTotalGames && !autoRunStopRequested) {
+                // Start a new game
+                await runSingleGame();
+                
+                // Update progress
+                autoRunGameCount++;
+                progressText.textContent = `${autoRunGameCount}/${autoRunTotalGames}`;
+                progressBar.style.width = `${(autoRunGameCount / autoRunTotalGames) * 100}%`;
+                
+                // Wait for delay between games
+                if (autoRunGameCount < autoRunTotalGames && !autoRunStopRequested) {
+                    await new Promise(resolve => setTimeout(resolve, autoRunDelay * 1000));
+                }
+            }
+            
+            // Reset auto run state
+            finishAutoRun();
+        }
+        
+        // Run a single game
+        async function runSingleGame() {
+            return new Promise(async (resolve) => {
+                try {
+                    // Start game
+                    showLoading('Starting game...');
+                    
+                    // Clear chat messages
+                    chatMessages.innerHTML = '';
+                    
+                    const playerTypeValue = playerType.value;
+                    console.log(`Auto run: Starting game ${autoRunGameCount + 1}/${autoRunTotalGames}. Player: ${playerTypeValue}`);
+                    
+                    const startTime = performance.now();
+                    const response = await fetchWithTimeout('/api/start-game', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ player_type: playerTypeValue })
+                    });
+                    
+                    const gameState = await response.json();
+                    const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+                    console.log(`Auto run: Game ${autoRunGameCount + 1} completed in ${duration}s`);
+                    
+                    updateGameState(gameState);
+                    
+                    // Game is automatically played by AI, so we just need to wait for it to complete
+                    hideLoading();
+                    resolve();
+                } catch (error) {
+                    console.error('Error in auto run:', error);
+                    
+                    // Add error message to chat
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'message system-message';
+                    errorMsg.textContent = `Error: ${error.message}`;
+                    chatMessages.appendChild(errorMsg);
+                    
+                    hideLoading();
+                    resolve(); // Continue to next game even if there's an error
+                }
+            });
+        }
+        
+        // Finish auto run
+        function finishAutoRun() {
+            autoRunInProgress = false;
+            
+            // Update UI
+            startAutoRunBtn.style.display = 'inline-block';
+            stopAutoRunBtn.style.display = 'none';
+            stopAutoRunBtn.textContent = 'Stop';
+            stopAutoRunBtn.disabled = false;
+            
+            // Re-enable controls
+            startBtn.disabled = false;
+            playerType.disabled = false;
+            updatePlayerTypeUI(); // This will handle llmModel correctly
+            
+            // Show completion message
+            if (autoRunStopRequested) {
+                progressText.textContent = `Stopped after ${autoRunGameCount}/${autoRunTotalGames} games`;
+            } else {
+                progressText.textContent = `Completed ${autoRunGameCount}/${autoRunTotalGames} games`;
+            }
+            
+            // Allow closing the modal
+            setTimeout(() => {
+                const closeButton = document.createElement('button');
+                closeButton.textContent = 'Close';
+                closeButton.style.marginLeft = '10px';
+                closeButton.addEventListener('click', hideAutoRunModal);
+                
+                // Replace the start button with close button
+                startAutoRunBtn.parentNode.replaceChild(closeButton, startAutoRunBtn);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

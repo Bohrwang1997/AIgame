@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .cell-border {
+                @apply border border-gray-300;
+            }
+            .cell-highlight {
+                @apply bg-blue-100 transition-colors duration-200;
+            }
+            .cell-selected {
+                @apply bg-blue-200 transition-colors duration-200;
+            }
+            .cell-error {
+                @apply bg-red-100 transition-colors duration-200;
+            }
+            .btn-hover {
+                @apply hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200;
+            }
+            .grid-line {
+                @apply border-b-2 border-r-2 border-gray-600;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-light to-gray-200 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header Title Area -->
+        <header class="text-center mb-8">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark mb-2 tracking-tight">
+                <span class="text-primary">Su</span><span class="text-accent">doku</span>
+                <span class="text-[clamp(1rem,2vw,1.5rem)] font-normal text-gray-600 ml-2">Game</span>
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto">A classic number puzzle game that exercises logical thinking. Fill in numbers 1-9 so that each row, column, and 3x3 grid contains no repeating digits.</p>
+        </header>
+
+        <!-- Game Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Side: Game Info -->
+            <div class="lg:col-span-1 order-2 lg:order-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 h-full flex flex-col">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-dark mb-3 flex items-center">
+                            <i class="fa fa-trophy text-accent mr-2"></i>Game Progress
+                        </h2>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                <p class="text-sm text-gray-500 mb-1">Time Used</p>
+                                <p id="timer" class="text-2xl font-bold text-primary">00:00</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                <p class="text-sm text-gray-500 mb-1">Completion</p>
+                                <p id="progress" class="text-2xl font-bold text-secondary">0%</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-sm text-gray-500 mb-1">Difficulty</p>
+                            <div class="flex items-center">
+                                <select id="difficulty" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-dark mb-3 flex items-center">
+                            <i class="fa fa-trophy text-primary mr-2"></i>Leaderboard
+                        </h2>
+                        <div class="bg-gray-50 rounded-lg p-4 max-h-40 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="text-xs text-gray-500 border-b">
+                                    <tr>
+                                        <th class="pb-2 text-left">Name</th>
+                                        <th class="pb-2 text-center">Difficulty</th>
+                                        <th class="pb-2 text-right">Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboard-body" class="text-gray-600">
+                                    <!-- Leaderboard entries will be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-dark mb-3 flex items-center">
+                            <i class="fa fa-info-circle text-primary mr-2"></i>Instructions
+                        </h2>
+                        <ul class="text-gray-600 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Click a cell, then use number keys to input 1-9</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Incorrect numbers will be highlighted in red</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Click "Clear" button to delete the number in selected cell</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Click "Hint" button to get a correct number</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="new-game" class="bg-primary hover:bg-primary/90 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center btn-hover">
+                                <i class="fa fa-refresh mr-2"></i>New Game
+                            </button>
+                            <button id="hint" class="bg-accent hover:bg-accent/90 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center btn-hover">
+                                <i class="fa fa-lightbulb-o mr-2"></i>Hint
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-3">
+                            <button id="solve" class="bg-secondary hover:bg-secondary/90 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center btn-hover">
+                                <i class="fa fa-magic mr-2"></i>Solution
+                            </button>
+                            <button id="ai-help" class="bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center btn-hover">
+                                <i class="fa fa-robot mr-2"></i>AI Help
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Sudoku Board -->
+            <div class="lg:col-span-2 order-1 lg:order-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-dark flex items-center">
+                            <i class="fa fa-th text-primary mr-2"></i>Sudoku Board
+                        </h2>
+                        <div class="flex space-x-2">
+                            <button id="clear" class="bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded-lg font-medium btn-hover">
+                                <i class="fa fa-eraser mr-1"></i>Clear
+                            </button>
+                            <button id="check" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg font-medium btn-hover">
+                                <i class="fa fa-check mr-1"></i>Check
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sudoku Board -->
+                    <div class="flex justify-center mb-6">
+                        <div id="sudoku-grid" class="grid grid-cols-9 grid-rows-9 border-2 border-gray-600 rounded-md overflow-hidden">
+                            <!-- Sudoku cells will be dynamically generated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Number Selector -->
+                    <div id="number-pad" class="grid grid-cols-9 gap-2 max-w-md mx-auto mb-2">
+                        <!-- Number buttons will be dynamically generated by JavaScript -->
+                    </div>
+
+                    <!-- Game Result Modal -->
+                    <div id="result-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+                        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 transform transition-transform duration-300 scale-95">
+                            <div class="text-center">
+                                <div id="result-icon" class="text-6xl mb-4"></div>
+                                <h2 id="result-title" class="text-2xl font-bold mb-2"></h2>
+                                <p id="result-message" class="text-gray-600 mb-6"></p>
+                                <div class="mb-4" id="save-score-container">
+                                    <input type="text" id="player-name" placeholder="Enter your name" class="w-full p-2 border border-gray-300 rounded-md mb-2">
+                                    <button id="save-score" class="bg-secondary hover:bg-secondary/90 text-white py-2 px-4 rounded-lg font-medium btn-hover w-full">
+                                        Save Score
+                                    </button>
+                                </div>
+                                <button id="play-again" class="bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-lg font-medium btn-hover">
+                                    Play Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Help Modal -->
+                    <div id="ai-help-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+                        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-lg w-full mx-4 transform transition-transform duration-300 scale-95">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-bold text-dark">AI Assistant</h3>
+                                <button id="close-ai-help" class="text-gray-500 hover:text-gray-700">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="llm-model" class="text-sm text-gray-600">LLM Model:</label>
+                                    <select id="llm-model" class="text-sm p-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                        <option value="loading">Loading models...</option>
+                                    </select>
+                                </div>
+                                <div id="ai-message" class="bg-gray-50 rounded-lg p-4 text-gray-700 mb-4 h-48 overflow-y-auto">
+                                    <p>Hello! I'm your Sudoku AI assistant. How can I help you with your game?</p>
+                                </div>
+                                <div class="flex">
+                                    <input type="text" id="ai-input" placeholder="Ask for a hint or strategy..." class="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                    <button id="send-ai-query" class="bg-primary text-white px-4 py-2 rounded-r-md">
+                                        <i class="fa fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <button class="ai-suggestion bg-gray-100 hover:bg-gray-200 text-gray-800 py-1 px-2 rounded">How do I solve this?</button>
+                                <button class="ai-suggestion bg-gray-100 hover:bg-gray-200 text-gray-800 py-1 px-2 rounded">Give me a strategy tip</button>
+                                <button class="ai-suggestion bg-gray-100 hover:bg-gray-200 text-gray-800 py-1 px-2 rounded">What's a good next move?</button>
+                                <button class="ai-suggestion bg-gray-100 hover:bg-gray-200 text-gray-800 py-1 px-2 rounded">Explain Sudoku rules</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>© 2025 Sudoku Game | A classic number puzzle game that exercises logical thinking</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game state
+            let board = []; // Store complete sudoku solution
+            let puzzle = []; // Store current puzzle (what user sees)
+            let solution = []; // Store correct answer
+            let selectedCell = null; // Currently selected cell
+            let timer = null; // Timer
+            let timeElapsed = 0; // Time elapsed (seconds)
+            let gameStarted = false; // Whether game has started
+            let currentDifficulty = 'medium'; // Current difficulty level
+            let leaderboard = JSON.parse(localStorage.getItem('sudokuLeaderboard')) || []; // Leaderboard data
+
+            // Initialize sudoku board
+            function initializeBoard() {
+                const grid = document.getElementById('sudoku-grid');
+                grid.innerHTML = '';
+                
+                // Create 81 cells
+                for (let i = 0; i < 81; i++) {
+                    const row = Math.floor(i / 9);
+                    const col = i % 9;
+                    
+                    // Calculate cell style (handle 3x3 grid bold lines)
+                    let cellClass = 'cell-border w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-lg md:text-xl font-medium';
+                    
+                    // 3x3 grid separator lines
+                    if (row === 2 || row === 5) cellClass += ' border-b-2';
+                    if (col === 2 || col === 5) cellClass += ' border-r-2';
+                    
+                    const cell = document.createElement('div');
+                    cell.id = `cell-${row}-${col}`;
+                    cell.className = cellClass;
+                    cell.dataset.row = row;
+                    cell.dataset.col = col;
+                    
+                    // Cell click event
+                    cell.addEventListener('click', () => selectCell(row, col));
+                    
+                    grid.appendChild(cell);
+                }
+                
+                // Create number selector
+                const numberPad = document.getElementById('number-pad');
+                numberPad.innerHTML = '';
+                
+                for (let i = 1; i <= 9; i++) {
+                    const button = document.createElement('button');
+                    button.className = 'bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md h-10 flex items-center justify-center font-bold transition-colors duration-200';
+                    button.textContent = i;
+                    
+                    // Number button click event
+                    button.addEventListener('click', () => {
+                        if (selectedCell) {
+                            const row = selectedCell.dataset.row;
+                            const col = selectedCell.dataset.col;
+                            fillCell(row, col, i);
+                        }
+                    });
+                    
+                    numberPad.appendChild(button);
+                }
+            }
+
+            // Select cell
+            function selectCell(row, col) {
+                // Cancel previously selected cell
+                if (selectedCell) {
+                    selectedCell.classList.remove('cell-selected');
+                }
+                
+                // Select new cell
+                selectedCell = document.getElementById(`cell-${row}-${col}`);
+                
+                // If it's a pre-filled number, don't allow selection
+                if (selectedCell.classList.contains('text-gray-800')) {
+                    selectedCell = null;
+                    return;
+                }
+                
+                // Highlight newly selected cell
+                if (selectedCell) {
+                    selectedCell.classList.add('cell-selected');
+                    
+                    // Highlight cells in same row, column and 3x3 grid
+                    highlightRelatedCells(row, col);
+                }
+            }
+
+            // Highlight related cells
+            function highlightRelatedCells(row, col) {
+                // Clear previous highlights
+                document.querySelectorAll('.cell-highlight').forEach(cell => {
+                    cell.classList.remove('cell-highlight');
+                });
+                
+                // Highlight cells in same row, column and 3x3 grid
+                for (let i = 0; i < 9; i++) {
+                    // Same row
+                    const rowCell = document.getElementById(`cell-${row}-${i}`);
+                    if (rowCell !== selectedCell && !rowCell.classList.contains('text-gray-800')) {
+                        rowCell.classList.add('cell-highlight');
+                    }
+                    
+                    // Same column
+                    const colCell = document.getElementById(`cell-${i}-${col}`);
+                    if (colCell !== selectedCell && !colCell.classList.contains('text-gray-800')) {
+                        colCell.classList.add('cell-highlight');
+                    }
+                }
+                
+                // Same 3x3 grid
+                const startRow = Math.floor(row / 3) * 3;
+                const startCol = Math.floor(col / 3) * 3;
+                
+                for (let i = startRow; i < startRow + 3; i++) {
+                    for (let j = startCol; j < startCol + 3; j++) {
+                        const cell = document.getElementById(`cell-${i}-${j}`);
+                        if (cell !== selectedCell && !cell.classList.contains('text-gray-800')) {
+                            cell.classList.add('cell-highlight');
+                        }
+                    }
+                }
+            }
+
+            // Fill cell
+            function fillCell(row, col, number) {
+                if (puzzle[row][col] !== 0) return; // If cell already has a number, don't fill
+                
+                const cell = document.getElementById(`cell-${row}-${col}`);
+                cell.textContent = number;
+                cell.classList.add('text-primary');
+                
+                // Check if matches the answer
+                if (number === solution[row][col]) {
+                    cell.classList.remove('cell-error');
+                    puzzle[row][col] = number;
+                } else {
+                    cell.classList.add('cell-error');
+                }
+                
+                // Check if game is complete
+                checkGameCompletion();
+            }
+
+            // Clear cell
+            function clearCell(row, col) {
+                const cell = document.getElementById(`cell-${row}-${col}`);
+                if (cell.classList.contains('text-gray-800')) return; // If it's a pre-filled number, don't clear
+                
+                cell.textContent = '';
+                cell.classList.remove('text-primary', 'cell-error');
+                puzzle[row][col] = 0;
+            }
+
+            // Generate new sudoku game
+            function generateNewGame(difficulty = 'medium') {
+                // Stop previous timer
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+                
+                // Reset game state
+                timeElapsed = 0;
+                document.getElementById('timer').textContent = '00:00';
+                document.getElementById('progress').textContent = '0%';
+                gameStarted = true;
+                currentDifficulty = difficulty;
+                
+                // Generate complete sudoku solution
+                solution = generateSolution();
+                board = JSON.parse(JSON.stringify(solution));
+                
+                // Remove some numbers based on difficulty to create puzzle
+                puzzle = removeNumbers(board, difficulty);
+                
+                // Render sudoku puzzle
+                renderPuzzle();
+                
+                // Start timer
+                startTimer();
+                
+                // Hide result modal
+                hideResultModal();
+                
+                // Hide AI help modal if open
+                hideAIHelpModal();
+            }
+
+            // Generate complete sudoku solution
+            function generateSolution() {
+                const solution = Array(9).fill().map(() => Array(9).fill(0));
+                
+                // Use backtracking to generate sudoku solution
+                function backtrack(row, col) {
+                    if (row === 9) return true;
+                    
+                    const nextRow = col === 8 ? row + 1 : row;
+                    const nextCol = col === 8 ? 0 : col + 1;
+                    
+                    // Randomly try numbers 1-9
+                    const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+                    shuffleArray(numbers);
+                    
+                    for (const num of numbers) {
+                        if (isValid(solution, row, col, num)) {
+                            solution[row][col] = num;
+                            
+                            if (backtrack(nextRow, nextCol)) {
+                                return true;
+                            }
+                            
+                            solution[row][col] = 0;
+                        }
+                    }
+                    
+                    return false;
+                }
+                
+                backtrack(0, 0);
+                return solution;
+            }
+
+            // Check if number can be placed at specified position
+            function isValid(grid, row, col, num) {
+                // Check row
+                for (let i = 0; i < 9; i++) {
+                    if (grid[row][i] === num) return false;
+                }
+                
+                // Check column
+                for (let i = 0; i < 9; i++) {
+                    if (grid[i][col] === num) return false;
+                }
+                
+                // Check 3x3 grid
+                const startRow = Math.floor(row / 3) * 3;
+                const startCol = Math.floor(col / 3) * 3;
+                
+                for (let i = startRow; i < startRow + 3; i++) {
+                    for (let j = startCol; j < startCol + 3; j++) {
+                        if (grid[i][j] === num) return false;
+                    }
+                }
+                
+                return true;
+            }
+
+            // Randomly shuffle array
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            // Remove numbers based on difficulty
+            function removeNumbers(board, difficulty) {
+                const puzzle = JSON.parse(JSON.stringify(board));
+                let cellsToRemove = 0;
+                
+                // Determine number of cells to remove based on difficulty
+                switch(difficulty) {
+                    case 'easy':
+                        cellsToRemove = 30;
+                        break;
+                    case 'medium':
+                        cellsToRemove = 40;
+                        break;
+                    case 'hard':
+                        cellsToRemove = 50;
+                        break;
+                    case 'expert':
+                        cellsToRemove = 60;
+                        break;
+                    default:
+                        cellsToRemove = 40;
+                }
+                
+                // Randomly select cells to remove
+                const cells = [];
+                for (let i = 0; i < 81; i++) {
+                    cells.push(i);
+                }
+                shuffleArray(cells);
+                
+                // Remove selected cells
+                for (let i = 0; i < cellsToRemove; i++) {
+                    const cell = cells[i];
+                    const row = Math.floor(cell / 9);
+                    const col = cell % 9;
+                    puzzle[row][col] = 0;
+                }
+                
+                return puzzle;
+            }
+
+            // Render sudoku puzzle
+            function renderPuzzle() {
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        const cell = document.getElementById(`cell-${i}-${j}`);
+                        
+                        if (puzzle[i][j] !== 0) {
+                            cell.textContent = puzzle[i][j];
+                            cell.classList.add('text-gray-800');
+                        } else {
+                            cell.textContent = '';
+                            cell.classList.remove('text-gray-800', 'text-primary', 'cell-error');
+                        }
+                    }
+                }
+                
+                // Reset selected cell
+                if (selectedCell) {
+                    selectedCell.classList.remove('cell-selected');
+                    selectedCell = null;
+                }
+                
+                // Clear highlights
+                document.querySelectorAll('.cell-highlight').forEach(cell => {
+                    cell.classList.remove('cell-highlight');
+                });
+            }
+
+            // Start timer
+            function startTimer() {
+                if (timer) clearInterval(timer);
+                
+                timer = setInterval(() => {
+                    timeElapsed++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+
+            // Update timer display
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeElapsed / 60).toString().padStart(2, '0');
+                const seconds = (timeElapsed % 60).toString().padStart(2, '0');
+                document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+            }
+
+            // Check if game is complete
+            function checkGameCompletion() {
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        if (puzzle[i][j] === 0 || puzzle[i][j] !== solution[i][j]) {
+                            updateProgress();
+                            return false;
+                        }
+                    }
+                }
+                
+                // Game complete
+                clearInterval(timer);
+                timer = null;
+                showResultModal(true);
+                return true;
+            }
+
+            // Update progress
+            function updateProgress() {
+                let filledCells = 0;
+                const totalCells = 81;
+                
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        if (puzzle[i][j] !== 0) {
+                            filledCells++;
+                        }
+                    }
+                }
+                
+                const progress = Math.round((filledCells / totalCells) * 100);
+                document.getElementById('progress').textContent = `${progress}%`;
+            }
+
+            // Show hint
+            function showHint() {
+                if (!gameStarted) return;
+                
+                // Find an empty cell
+                let emptyCells = [];
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        if (puzzle[i][j] === 0) {
+                            emptyCells.push({ row: i, col: j });
+                        }
+                    }
+                }
+                
+                if (emptyCells.length === 0) return;
+                
+                // Randomly select an empty cell
+                const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                const { row, col } = randomCell;
+                
+                // Fill in correct number
+                fillCell(row, col, solution[row][col]);
+                
+                // Select this cell
+                selectCell(row, col);
+            }
+
+            // Show solution
+            function showSolution() {
+                if (!gameStarted) return;
+                
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        if (puzzle[i][j] === 0) {
+                            fillCell(i, j, solution[i][j]);
+                        }
+                    }
+                }
+                
+                // Stop timer
+                clearInterval(timer);
+                timer = null;
+            }
+
+            // Check solution
+            function checkSolution() {
+                if (!gameStarted) return;
+                
+                let hasError = false;
+                
+                for (let i = 0; i < 9; i++) {
+                    for (let j = 0; j < 9; j++) {
+                        const cell = document.getElementById(`cell-${i}-${j}`);
+                        
+                        // Skip pre-filled cells
+                        if (cell.classList.contains('text-gray-800')) continue;
+                        
+                        // Check non-empty cells
+                        if (puzzle[i][j] !== 0) {
+                            if (puzzle[i][j] !== solution[i][j]) {
+                                cell.classList.add('cell-error');
+                                hasError = true;
+                            } else {
+                                cell.classList.remove('cell-error');
+                            }
+                        }
+                    }
+                }
+                
+                // If no errors, check if complete
+                if (!hasError && checkGameCompletion()) {
+                    showResultModal(true);
+                } else if (hasError) {
+                    showResultModal(false);
+                }
+            }
+
+            // Show result modal
+            function showResultModal(isSuccess) {
+                const modal = document.getElementById('result-modal');
+                const icon = document.getElementById('result-icon');
+                const title = document.getElementById('result-title');
+                const message = document.getElementById('result-message');
+                const saveScoreContainer = document.getElementById('save-score-container');
+                
+                if (isSuccess) {
+                    icon.className = 'fa fa-trophy text-6xl text-accent mb-4';
+                    title.textContent = 'Congratulations!';
+                    title.className = 'text-2xl font-bold mb-2 text-secondary';
+                    message.textContent = `You completed the Sudoku puzzle in ${Math.floor(timeElapsed / 60)} minutes and ${timeElapsed % 60} seconds.`;
+                    saveScoreContainer.classList.remove('hidden');
+                } else {
+                    icon.className = 'fa fa-times-circle text-6xl text-red-500 mb-4';
+                    title.textContent = 'Try Again';
+                    title.className = 'text-2xl font-bold mb-2 text-red-600';
+                    message.textContent = 'Your solution contains errors. Please check and continue.';
+                    saveScoreContainer.classList.add('hidden');
+                }
+                
+                // Show modal and add animation
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    modal.querySelector('div').classList.add('scale-100');
+                    modal.querySelector('div').classList.remove('scale-95');
+                }, 10);
+            }
+            
+            // Save score to leaderboard
+            function saveScore(name) {
+                if (!name.trim()) return;
+                
+                const score = {
+                    name: name.trim(),
+                    time: timeElapsed,
+                    difficulty: currentDifficulty,
+                    date: new Date().toISOString()
+                };
+                
+                leaderboard.push(score);
+                
+                // Sort by time (ascending)
+                leaderboard.sort((a, b) => a.time - b.time);
+                
+                // Keep only top 10 scores
+                if (leaderboard.length > 10) {
+                    leaderboard = leaderboard.slice(0, 10);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('sudokuLeaderboard', JSON.stringify(leaderboard));
+                
+                // Update leaderboard display
+                updateLeaderboardDisplay();
+            }
+            
+            // Update leaderboard display
+            function updateLeaderboardDisplay() {
+                const leaderboardBody = document.getElementById('leaderboard-body');
+                leaderboardBody.innerHTML = '';
+                
+                if (leaderboard.length === 0) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = '<td colspan="3" class="py-2 text-center text-gray-500">No scores yet</td>';
+                    leaderboardBody.appendChild(row);
+                    return;
+                }
+                
+                leaderboard.forEach((score, index) => {
+                    const row = document.createElement('tr');
+                    const minutes = Math.floor(score.time / 60).toString().padStart(2, '0');
+                    const seconds = (score.time % 60).toString().padStart(2, '0');
+                    
+                    row.innerHTML = `
+                        <td class="py-1">${score.name}</td>
+                        <td class="py-1 text-center">${score.difficulty.charAt(0).toUpperCase() + score.difficulty.slice(1)}</td>
+                        <td class="py-1 text-right">${minutes}:${seconds}</td>
+                    `;
+                    
+                    leaderboardBody.appendChild(row);
+                });
+            }
+
+            // Hide result modal
+            function hideResultModal() {
+                const modal = document.getElementById('result-modal');
+                modal.classList.remove('opacity-100');
+                modal.querySelector('div').classList.remove('scale-100');
+                modal.querySelector('div').classList.add('scale-95');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+
+            // AI Help functions
+            function showAIHelpModal() {
+                const modal = document.getElementById('ai-help-modal');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    modal.querySelector('div').classList.add('scale-100');
+                    modal.querySelector('div').classList.remove('scale-95');
+                }, 10);
+            }
+            
+            function hideAIHelpModal() {
+                const modal = document.getElementById('ai-help-modal');
+                modal.classList.remove('opacity-100');
+                modal.querySelector('div').classList.remove('scale-100');
+                modal.querySelector('div').classList.add('scale-95');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+            
+            function processAIQuery(query) {
+                const aiMessage = document.getElementById('ai-message');
+                const aiInput = document.getElementById('ai-input');
+                
+                // Add user query to chat
+                aiMessage.innerHTML += `<div class="mb-2"><strong>You:</strong> ${query}</div>`;
+                aiInput.value = '';
+                
+                // Scroll to bottom
+                aiMessage.scrollTop = aiMessage.scrollHeight;
+                
+                // Simple AI responses based on keywords
+                let response = '';
+                
+                if (query.toLowerCase().includes('hint') || query.toLowerCase().includes('next move')) {
+                    response = "I recommend looking for cells where only one number is possible. Check rows, columns, and 3x3 boxes for patterns. Sometimes, focusing on cells with fewer possibilities is a good strategy.";
+                } else if (query.toLowerCase().includes('strategy') || query.toLowerCase().includes('technique')) {
+                    response = "Try these strategies: 1) Scanning - check each row, column, and box for missing numbers. 2) Candidate elimination - mark possible numbers for empty cells and eliminate options. 3) Look for 'naked pairs' where two cells in a unit must contain the same two numbers.";
+                } else if (query.toLowerCase().includes('solve')) {
+                    response = "To solve Sudoku efficiently, start with the most constrained cells (those with fewest possibilities). Use cross-hatching to identify cells where only one number can go. Remember, every row, column, and 3x3 box must contain numbers 1-9 without repetition.";
+                } else if (query.toLowerCase().includes('rule')) {
+                    response = "Sudoku rules are simple: Fill the 9×9 grid so that each row, column, and 3×3 box contains all digits from 1 to 9 without repetition. The puzzle starts with some cells already filled, and you need to logically deduce the rest.";
+                } else {
+                    response = "I'm here to help with your Sudoku game! Try asking about hints, strategies, solving techniques, or rules. If you're stuck, I can suggest a next move or explain a technique that might help.";
+                }
+                
+                // Add AI response with typing effect
+                aiMessage.innerHTML += `<div class="mb-2"><strong>AI:</strong> <span id="typing-text"></span></div>`;
+                const typingText = document.getElementById('typing-text');
+                let i = 0;
+                
+                function typeWriter() {
+                    if (i < response.length) {
+                        typingText.textContent += response.charAt(i);
+                        i++;
+                        aiMessage.scrollTop = aiMessage.scrollHeight;
+                        setTimeout(typeWriter, 10);
+                    }
+                }
+                
+                typeWriter();
+            }
+
+            // Event listeners
+            document.getElementById('new-game').addEventListener('click', () => {
+                const difficulty = document.getElementById('difficulty').value;
+                generateNewGame(difficulty);
+            });
+            
+            document.getElementById('hint').addEventListener('click', showHint);
+            document.getElementById('solve').addEventListener('click', showSolution);
+            document.getElementById('clear').addEventListener('click', () => {
+                if (selectedCell) {
+                    const row = selectedCell.dataset.row;
+                    const col = selectedCell.dataset.col;
+                    clearCell(row, col);
+                }
+            });
+            document.getElementById('check').addEventListener('click', checkSolution);
+            document.getElementById('play-again').addEventListener('click', () => {
+                const difficulty = document.getElementById('difficulty').value;
+                generateNewGame(difficulty);
+            });
+            
+            // AI Help button
+            document.getElementById('ai-help').addEventListener('click', showAIHelpModal);
+            document.getElementById('close-ai-help').addEventListener('click', hideAIHelpModal);
+            document.getElementById('send-ai-query').addEventListener('click', () => {
+                const query = document.getElementById('ai-input').value.trim();
+                if (query) {
+                    processAIQuery(query);
+                }
+            });
+            
+            // AI suggestion buttons
+            document.querySelectorAll('.ai-suggestion').forEach(button => {
+                button.addEventListener('click', () => {
+                    processAIQuery(button.textContent);
+                });
+            });
+            
+            // AI input enter key
+            document.getElementById('ai-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const query = e.target.value.trim();
+                    if (query) {
+                        processAIQuery(query);
+                    }
+                }
+            });
+            
+            // Save score button
+            document.getElementById('save-score').addEventListener('click', () => {
+                const playerName = document.getElementById('player-name').value;
+                saveScore(playerName);
+                document.getElementById('save-score-container').classList.add('hidden');
+            });
+            
+            // Keyboard event listener
+            document.addEventListener('keydown', (e) => {
+                if (!selectedCell) return;
+                
+                const row = parseInt(selectedCell.dataset.row);
+                const col = parseInt(selectedCell.dataset.col);
+                
+                // Number keys 1-9
+                if (e.key >= '1' && e.key <= '9') {
+                    fillCell(row, col, parseInt(e.key));
+                }
+                
+                // Delete or backspace key
+                if (e.key === 'Delete' || e.key === 'Backspace') {
+                    clearCell(row, col);
+                }
+                
+                // Arrow keys to move selected cell
+                if (e.key === 'ArrowUp' && row > 0) {
+                    selectCell(row - 1, col);
+                } else if (e.key === 'ArrowDown' && row < 8) {
+                    selectCell(row + 1, col);
+                } else if (e.key === 'ArrowLeft' && col > 0) {
+                    selectCell(row, col - 1);
+                } else if (e.key === 'ArrowRight' && col < 8) {
+                    selectCell(row, col + 1);
+                }
+            });
+
+            // Initialize game
+            initializeBoard();
+            updateLeaderboardDisplay();
+            generateNewGame();
+        });
+    </script>
+</body>
+</html>
